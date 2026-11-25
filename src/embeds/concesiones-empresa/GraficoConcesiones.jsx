@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Datos: concesiones por empresa/holding (fuente: Subpesca + SMA via Ley de Transparencia).
-// Cifras entregadas por el equipo UDP (prototipo agosto 2026).
+// Cifras entregadas por el equipo UDP (actualizacion 2026-10-20, suman 1.318).
 const DATA = [
-  { name: 'EMPRESAS AQUACHILE (AGROSUPER)', value: 325, color: '#1a5039' },
-  { name: 'MOWI CHILE', value: 171, color: '#295671' },
-  { name: 'CERMAQ CHILE S.A (MITSUBISHI CORPORATION)', value: 120, color: '#79acc2' },
+  { name: 'EMPRESAS AQUACHILE - AGROSUPER', value: 323, color: '#1a5039' },
+  { name: 'MOWI CHILE', value: 152, color: '#295671' },
+  { name: 'CERMAQ CHILE - MITSUBISHI CORPORATION', value: 120, color: '#79acc2' },
   { name: 'MULTIEXPORT FOODS', value: 110, color: '#c06836' },
-  { name: 'AUSTRALIS (JOYVIO)', value: 96, color: '#97362c' },
-  { name: 'SALMONES CAMANCHACA', value: 74, color: '#523214' },
+  { name: 'AUSTRALIS MAR - JOYVIO', value: 96, color: '#97362c' },
+  { name: 'SALMONES CAMANCHACA', value: 73, color: '#523214' },
   { name: 'SALMONES AUSTRAL', value: 72, color: '#195c37' },
-  { name: 'SALMONES ANTÁRTICA (NISSUI CORPORATION)', value: 69, color: '#256687' },
+  { name: 'SALMONES ANTÁRTICA - NISSUI', value: 67, color: '#256687' },
   { name: 'BLUMAR', value: 52, color: '#97bed3' },
-  { name: 'OTROS', value: 257, color: '#e2e8f0', textColor: '#64748b' },
+  { name: 'OTROS', value: 253, color: '#e2e8f0', textColor: '#64748b' },
 ]
 
-const TOTAL = 1346
+const TOTAL = 1318
 const POR_PEZ = 20
 const PEZ_W = 22
 
@@ -66,7 +66,7 @@ export default function GraficoConcesiones() {
         {/* Encabezado */}
         <div className='mb-5'>
           <h1 className='text-[#0f172a] text-xl sm:text-2xl font-bold tracking-tight'>Concesiones salmoneras según empresa</h1>
-          <p className='text-gray-500 text-sm mt-1'>Sobre un total de 1.346 concesiones</p>
+          <p className='text-gray-500 text-sm mt-1'>Sobre un total de 1.318 concesiones</p>
         </div>
 
         {/* Leyenda */}

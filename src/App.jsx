@@ -9,6 +9,7 @@ const EmbedSolicitudes = lazy(() => import('./embeds/solicitudes-reloc/EmbedSoli
 const EmbedFusionErasmo = lazy(() => import('./embeds/fusion-erasmo/EmbedFusionErasmo'))
 const EmbedSolicitudesMapa = lazy(() => import('./embeds/solicitudes-mapa/EmbedSolicitudesMapa'))
 const EmbedViajes = lazy(() => import('./embeds/viajes-reloc/EmbedViajes'))
+const EmbedCentrosHistorial = lazy(() => import('./embeds/centros-historial/EmbedCentrosHistorial'))
 const ArticuloPreview = lazy(() => import('./preview/ArticuloPreview'))
 
 const EMBEDS = {
@@ -22,6 +23,7 @@ const EMBEDS = {
   fusion: EmbedFusionErasmo,
   'solicitudes-mapa': EmbedSolicitudesMapa,
   viajes: EmbedViajes,
+  historial: EmbedCentrosHistorial,
 }
 
 const PREVIEWS = {

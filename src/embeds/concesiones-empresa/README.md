@@ -1,6 +1,6 @@
 # Embed: Concesiones salmoneras según empresa (`?embed=concesiones`)
 
-Pictograma de peces: concesiones por empresa/holding sobre un total de 1.346.
+Pictograma de peces: concesiones por empresa/holding sobre un total de 1.318 (datos actualizados por UDP el 2026-10-20).
 Cada pez equivale a 20 concesiones (los restos se dibujan como pez recortado).
 Reproduce de forma profesional el prototipo `animacion/Grafico 1.html` del equipo UDP
 (agosto 2026): mismos datos, misma paleta, sin CDNs externos.
