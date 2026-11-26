@@ -24,6 +24,10 @@ _Actualizado 2026-11-26._
   - **Post 70:** se oculta por CSS todo lo que el tema agrega tras el articulo (navegacion,
     comentarios, "More posts", footer) (`f5c6ca0`); comentarios cerrados en 70 y 186; se quito el
     aviso visible de maqueta (`c89e557`). OJO: el texto del post 70 sigue siendo provisional.
+  - **Ajustes finales al Reportaje 1 (26-nov, feedback de cris/Valentina):** sin el antetitulo
+    "Reportaje 1"; portada MOVIL propia via `<picture>` (`r1-hero-movil-v2.webp`, `6bb9ada`): la
+    estampilla blanca cubre la cabecera de borde a borde con borde rasgado abajo. Patron a repetir
+    en R2 y R3. Al cambiar una imagen publicada, usar nombre nuevo (cache de Pages y del telefono).
   - **Leccion:** `wp_update_post` por CLI SIN `kses_remove_filters()` borra los `<script>` del post
     aunque solo se cambie `comment_status` (paso y se restauro en ~25 s). Deploy siempre con el
     script que respalda y desactiva kses; verificar md5 y presencia de `<script`.
