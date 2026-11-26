@@ -107,6 +107,18 @@ html, body { margin-bottom:0 !important; padding-bottom:0 !important; }
 .story-wrap { margin-bottom:0 !important; padding-bottom:0 !important; }
 .story-wrap > *:last-child { margin-bottom:0 !important; }
 
+/* ====== SIN ELEMENTOS DEL TEMA DESPUES DEL ARTICULO ======
+   El tema agrega tras el contenido: navegacion anterior/siguiente, comentarios,
+   "More posts" y el pie del sitio. Se oculta TODO lo que viene despues del
+   articulo, en cada nivel del arbol (temas de bloques), mas los nombres
+   habituales de comentarios y navegacion en temas clasicos. */
+.wp-block-post-content ~ *,
+.wp-block-group:has(> .wp-block-post-content) ~ *,
+main:has(.wp-block-post-content) ~ *,
+.wp-site-blocks > footer, footer.wp-block-template-part,
+.wp-block-comments, .wp-block-post-comments-form, .wp-block-post-navigation-link,
+#comments, .comments-area, #respond, .post-navigation, .navigation.post-navigation { display:none !important; }
+
 /* ====== SIN HUINCHAS: temas CLASICOS (grid tipo Bootstrap) ======
    Algunos temas (p.ej. el de cip.udp.cl) meten el contenido dentro de
    .container > .row > .col-*, que fijan ancho, padding y float. Se neutralizan
