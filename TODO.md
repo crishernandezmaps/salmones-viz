@@ -1,8 +1,44 @@
 # TODO — Salmones Viz
 
-_Actualizado 2026-10-19._
+_Actualizado 2026-11-26._
 
 ## Estado
+
+- **Sesion 2026-11-25 al 26 - graficos, montaje del Reportaje 1 y diseno de cierre:**
+  - **Correos de Valentina al dia** (habia deuda desde el 20-oct). Desde nov-2026 el especial son
+    **3 reportajes + intro**; decision: **1 post por reportaje** y la intro (post 70) como portada.
+  - **Graficos (commit `507a79a`):** `?embed=concesiones` actualizado a 1.318 (datos UDP 20-oct) y
+    nuevo `?embed=historial` (36 centros). Valentina (26-nov): `historial` **no va en el reportaje**
+    (quizas RRSS); el embed queda vivo.
+  - **Reportaje 1 montado** en el post 186 del WordPress de prueba
+    (`/2026/11/25/reportaje-1-relocalizaciones/`). Texto = Google Doc de Valentina (verificado
+    45/47 parrafos textuales; titulo/bajada del Doc del 24-nov). El HTML pegable y su generador
+    viven FUERA del repo (`UDP/prototipos/reportaje-1/`): el texto no se publica en el repo
+    publico. Ilustraciones y fichas en `public/scroll-assets/r1-*` y `r-card-*` (`19161e9`, `9c2f159`).
+  - **Diseno:** diagramacion de multimedia.vergara240.udp.cl (portada 16:9 con titulo encima,
+    franja con bajada, columna de lectura, "Mas de este especial", creditos "Una investigacion del
+    CIP.udp") con la identidad del sitio de Salmones (azules #1b3a4b/#0d1b2a, turquesa #3a9e9e,
+    Roboto Condensed + Georgia). Aplicado al post 70 (`b40b3dd`, `bd3fac0`) y al 186.
+    Ajustes por feedback de Valentina: titulo centrado con la ilustracion; texto mas ancho
+    (780 px / 21 px, 80 caracteres por linea).
+  - **Post 70:** se oculta por CSS todo lo que el tema agrega tras el articulo (navegacion,
+    comentarios, "More posts", footer) (`f5c6ca0`); comentarios cerrados en 70 y 186; se quito el
+    aviso visible de maqueta (`c89e557`). OJO: el texto del post 70 sigue siendo provisional.
+  - **Leccion:** `wp_update_post` por CLI SIN `kses_remove_filters()` borra los `<script>` del post
+    aunque solo se cambie `comment_status` (paso y se restauro en ~25 s). Deploy siempre con el
+    script que respalda y desactiva kses; verificar md5 y presencia de `<script`.
+  - **Pendientes que deja esta sesion:**
+    - Reportaje 2: falta el `.docx` (Gmail no entrega el correo de 33 MB y el Doc no esta
+      compartido con cris@tremen.tech). Reportaje 3 e intro: UDP no los ha enviado.
+    - Confirmar con UDP: creditos (Investigacion "[Por confirmar]"), nombres cortos de las fichas,
+      numeracion de reportajes (el Doc del R1 llama "tercero" al de la momia), portada "Momia y
+      offshores" sin momia, Flourish vs `?embed=solicitudes` (mismos datos).
+    - Enlaces "ver reportaje" y fichas de R2/R3 en `#` hasta que existan.
+    - `fusion`: la imagen Esri (2024-02-14) no muestra Erasmo 7; Google satelital exige Map Tiles
+      API con key y facturacion: decision de cris.
+    - Produccion cip.udp.cl: VPN sigue bloqueada; plan B = subirlo desde la oficina de Valentina.
+    - Alcance: el montaje editorial de 3 reportajes excede lo cotizado (35 UF por visualizaciones);
+      conversarlo con UDP.
 
 - **Sesion 2026-10-14 al 19 - acceso a produccion (cip.udp.cl) y cierre de la mudanza:**
   - **Subida a cip.udp.cl BLOQUEADA por la VPN de UDP.** Se accede por SSL-VPN
