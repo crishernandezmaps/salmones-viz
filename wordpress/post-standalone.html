@@ -7,7 +7,7 @@
 
        "BLOQUE EDITABLE 1"  -> las 5 cajas de texto sobre la animacion inicial
        "BLOQUE EDITABLE 2"  -> los textos del cuerpo del reportaje
-       "BLOQUE EDITABLE 3"  -> las 3 tarjetas del final (otros reportajes)
+       "BLOQUE EDITABLE 3"  -> fichas de los reportajes y creditos (final)
        "PORTADA"            -> volanta, titulo y bajada de la apertura
        "CREDITOS"           -> metodologia y autoria del cierre
        "TEXTO PROVISIONAL"  -> cada texto de relleno que falta reemplazar
@@ -812,62 +812,97 @@ html, body { margin-bottom:0 !important; padding-bottom:0 !important; }
 
 <!-- wp:html -->
 <!-- ==================================================================
-     BLOQUE EDITABLE 3 de 3  -  CARDS DEL CIERRE ("Reportajes en profundidad")
+     BLOQUE EDITABLE 3 de 3  -  FICHAS DE LOS REPORTAJES + CREDITOS
+     Estilo de multimedia.vergara240.udp.cl (CIP.udp).
      ------------------------------------------------------------------
-     Para cada una de las 3 tarjetas se edita:
-       1. EL ENLACE  -> el href="#" del <a>. Poner ahi la direccion del
-          reportaje. Se abre en pestana nueva (target="_blank"): no tocar.
-       2. LA IMAGEN  -> el src del <img>. Las imagenes viven en GitHub Pages,
-          en .../salmones-viz/scroll-assets/. Deben ser CUADRADAS.
-       3. EL TITULO  -> el texto dentro de <h3>...</h3>
-       4. LA BAJADA  -> el texto dentro de <p>...</p>
-     Para agregar una cuarta tarjeta: copiar un bloque <a>...</a> completo.
-     Para quitar una: borrar su bloque <a>...</a> completo.
-     PENDIENTE HOY: faltan las URLs. Los titulos son PROVISIONALES (vienen del
-     nombre del archivo de cada ilustracion) y las bajadas tambien.
+     FICHAS: en cada <a class="vg-ficha"> se edita:
+       1. EL ENLACE -> el href (direccion del reportaje). "#" = pendiente.
+       2. LA IMAGEN -> el src del <img>. Imagen apaisada 16:9; viven en
+          GitHub Pages, en .../salmones-viz/scroll-assets/.
+       3. EL TITULO -> el texto del <p class="vg-ficha__titulo">.
+     Con 3 fichas la tercera se centra sola; para 4, copiar un bloque <a>.
+     CREDITOS: un <div class="vg-creditos__grupo"> por rol. El rol va en
+       vg-creditos__rol y cada persona en un vg-creditos__nombre.
+     PROVISIONAL: nombres cortos de las fichas (los de la carpeta PORTADAS)
+     y creditos armados con lo que consta en correos: CONFIRMAR CON UDP.
      ================================================================== -->
-<section class="story-more">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+.vg-mas{ background:#000 !important; padding:88px 4vw 100px !important; margin:0 !important; }
+.vg-mas__titulo{ font-family:'Roboto Condensed',sans-serif !important; font-weight:700 !important; font-size:clamp(1.6rem,2.6vw,2.4rem) !important; line-height:1.2 !important; letter-spacing:.02em !important; text-transform:uppercase !important; color:#b48603 !important; text-align:center !important; margin:0 0 64px !important; padding:0 !important; border:0 !important; }
+.vg-mas__grid{ display:grid !important; grid-template-columns:repeat(2,1fr) !important; gap:34px 6vw !important; max-width:1840px !important; margin:0 auto !important; padding:0 !important; }
+.vg-ficha{ position:relative !important; display:block !important; aspect-ratio:16/9 !important; overflow:hidden !important; background:#0d0d0d !important; text-decoration:none !important; margin:0 !important; padding:0 !important; border:0 !important; }
+.vg-mas__grid .vg-ficha:last-child:nth-child(odd){ grid-column:1 / -1 !important; justify-self:center !important; width:calc(50% - 3vw) !important; }
+.vg-ficha img{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; object-fit:cover !important; margin:0 !important; padding:0 !important; max-width:none !important; transition:transform .6s ease, filter .4s ease !important; }
+.vg-ficha:hover img{ transform:scale(1.03) !important; filter:brightness(1.08) !important; }
+.vg-ficha__titulo{ position:absolute !important; left:0 !important; right:0 !important; bottom:7% !important; z-index:2 !important; margin:0 !important; padding:0 6% !important; text-align:center !important; font-family:'Roboto Condensed',sans-serif !important; font-weight:700 !important; font-size:clamp(1.25rem,2.3vw,2.6rem) !important; line-height:1.1 !important; color:#f1ead2 !important; text-shadow:0 2px 14px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.5) !important; }
+.vg-ficha::after{ content:"" !important; position:absolute !important; left:0 !important; right:0 !important; bottom:0 !important; height:45% !important; background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.45) 100%) !important; z-index:1 !important; }
+.vg-ficha__icono{ position:absolute !important; top:3.5% !important; right:2.2% !important; z-index:2 !important; width:38px !important; height:38px !important; border-radius:6px !important; background:rgba(0,0,0,.55) !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+.vg-ficha__icono svg{ width:20px !important; height:20px !important; display:block !important; }
+.vg-logo{ font-family:'Roboto',sans-serif !important; font-weight:700 !important; letter-spacing:-.04em !important; line-height:1 !important; color:#f5f1cf !important; text-align:center !important; margin:0 !important; }
+.vg-logo span{ color:#9a5a05 !important; }
+.vg-cierre{ background:#000 !important; padding:24px 24px 96px !important; margin:0 !important; }
+.vg-cierre .vg-logo{ font-size:clamp(2.4rem,4.4vw,3.6rem) !important; }
+.vg-creditos{ background:#000 !important; padding:110px 24px 130px !important; margin:0 !important; text-align:center !important; }
+.vg-creditos__intro{ font-family:'Roboto',sans-serif !important; font-weight:700 !important; font-size:26px !important; line-height:1.2 !important; color:#b48603 !important; margin:0 0 56px !important; }
+.vg-creditos .vg-logo{ font-size:clamp(3.4rem,7vw,5.6rem) !important; margin:0 0 110px !important; }
+.vg-creditos__grupo{ margin:0 0 42px !important; }
+.vg-creditos__rol{ font-family:'Roboto',sans-serif !important; font-weight:700 !important; font-size:20px !important; line-height:34px !important; color:#b48603 !important; margin:0 !important; }
+.vg-creditos__nombre{ font-family:'Roboto',sans-serif !important; font-weight:300 !important; font-size:20px !important; line-height:34px !important; color:#e5dbc0 !important; margin:0 !important; }
+@media (max-width:760px){
+  .vg-mas{ padding:60px 18px 72px !important; }
+  .vg-mas__titulo{ margin:0 0 36px !important; }
+  .vg-mas__grid{ grid-template-columns:1fr !important; gap:22px !important; }
+  .vg-mas__grid .vg-ficha:last-child:nth-child(odd){ grid-column:auto !important; width:auto !important; }
+  .vg-ficha__titulo{ font-size:1.4rem !important; }
+  .vg-creditos{ padding:80px 20px 96px !important; }
+  .vg-creditos .vg-logo{ margin:0 0 70px !important; }
+  .vg-creditos__intro, .vg-creditos__rol, .vg-creditos__nombre{ font-size:18px !important; }
 
-  <!-- EDITABLE: titulo de la seccion -->
-  <h2 class="story-more__title">Reportajes en profundidad</h2>
-
-  <div class="story-more__grid">
-
-    <!-- ---------- TARJETA 1 ---------- -->
-    <a class="story-more__card" href="#" target="_blank" rel="noopener noreferrer" data-url-pendiente="1">
-      <span class="story-more__img"><img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/card-lobby.webp" alt="Ilustracion del reportaje sobre lobby"></span>
-      <h3>Lobby</h3>
-      <p>TITULO Y BAJADA PROVISIONALES. Este texto se reemplaza por la bajada real del reportaje sobre lobby, con la extension aproximada que se ve aqui.</p>
+}</style>
+<section class="vg-mas">
+  <h2 class="vg-mas__titulo">Más de este especial</h2>
+  <div class="vg-mas__grid">
+    <a class="vg-ficha" href="https://salmoneswp.tremen.tech/2026/11/25/reportaje-1-relocalizaciones/">
+      <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-card-reloc.webp" alt="" loading="lazy">
+      <span class="vg-ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></span>
+      <p class="vg-ficha__titulo">Relocalizaciones</p>
     </a>
-
-    <!-- ---------- TARJETA 2 ---------- -->
-    <a class="story-more__card" href="#" target="_blank" rel="noopener noreferrer" data-url-pendiente="1">
-      <span class="story-more__img"><img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/card-bancos.webp" alt="Ilustracion del reportaje sobre bancos"></span>
-      <h3>Bancos</h3>
-      <p>TITULO Y BAJADA PROVISIONALES. Este texto se reemplaza por la bajada real del reportaje sobre bancos, con la extension aproximada que se ve aqui.</p>
+    <a class="vg-ficha" href="#">
+      <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-card-momia.webp" alt="" loading="lazy">
+      <span class="vg-ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></span>
+      <p class="vg-ficha__titulo">Momia y offshores</p>
     </a>
-
-    <!-- ---------- TARJETA 3 ---------- -->
-    <a class="story-more__card" href="#" target="_blank" rel="noopener noreferrer" data-url-pendiente="1">
-      <span class="story-more__img"><img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/card-reloc.webp" alt="Ilustracion del reportaje sobre relocalizaciones"></span>
-      <h3>Relocalizaciones</h3>
-      <p>TITULO Y BAJADA PROVISIONALES. Este texto se reemplaza por la bajada real del reportaje sobre relocalizaciones, con la extension aproximada que se ve aqui.</p>
+    <a class="vg-ficha" href="#">
+      <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-card-lobby.webp" alt="" loading="lazy">
+      <span class="vg-ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></span>
+      <p class="vg-ficha__titulo">Lobby</p>
     </a>
-
   </div>
 </section>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<!-- CREDITOS: metodologia, autoria y fecha. Editar los textos de adentro. -->
-<section class="story-credits">
-  <div class="story-credits__inner">
-    <p class="story-kicker">Metodologia</p>
-    <p>Este reportaje se basa en datos publicos de SERNAPESCA (centros de cultivo), Subsecretaria de Pesca (concesiones y relocalizaciones), Ministerio del Medio Ambiente (areas marinas protegidas) y Superintendencia del Medio Ambiente (denuncias y procesos sancionatorios). Los datos fueron procesados y cruzados geoespacialmente.</p>
-    <div class="story-credits__grid">
-      <div><h4>Investigacion</h4><p>Centro de Investigacion Periodistica UDP</p></div>
-      <div><h4>Visualizaciones</h4><p>Tremen</p></div>
-    </div>
+<section class="vg-creditos">
+  <p class="vg-creditos__intro">Una investigación del</p>
+  <p class="vg-logo">CIP.<span>udp</span></p>
+  <div class="vg-creditos__grupo">
+    <p class="vg-creditos__rol">Dirección</p>
+    <p class="vg-creditos__nombre">Alberto Arellano</p>
+  </div>
+  <div class="vg-creditos__grupo">
+    <p class="vg-creditos__rol">Coordinación editorial y datos</p>
+    <p class="vg-creditos__nombre">Valentina de Marval</p>
+  </div>
+  <div class="vg-creditos__grupo">
+    <p class="vg-creditos__rol">Investigación</p>
+    <p class="vg-creditos__nombre">Valentina de Marval</p>
+    <p class="vg-creditos__nombre">[Por confirmar]</p>
+  </div>
+  <div class="vg-creditos__grupo">
+    <p class="vg-creditos__rol">Ilustraciones y diseño</p>
+    <p class="vg-creditos__nombre">Constanza Rojas</p>
+  </div>
+  <div class="vg-creditos__grupo">
+    <p class="vg-creditos__rol">Visualizaciones y montaje web</p>
+    <p class="vg-creditos__nombre">Cristian Hernández (Tremen)</p>
   </div>
 </section>
 <!-- /wp:html -->
