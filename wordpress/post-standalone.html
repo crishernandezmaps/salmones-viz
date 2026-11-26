@@ -823,56 +823,43 @@ main:has(.wp-block-post-content) ~ *,
 <!-- /wp:group -->
 
 <!-- wp:html -->
-<!-- ==================================================================
-     BLOQUE EDITABLE 3 de 3  -  FICHAS DE LOS REPORTAJES + CREDITOS
-     Estilo de multimedia.vergara240.udp.cl (CIP.udp).
-     ------------------------------------------------------------------
-     FICHAS: en cada <a class="vg-ficha"> se edita:
-       1. EL ENLACE -> el href (direccion del reportaje). "#" = pendiente.
-       2. LA IMAGEN -> el src del <img>. Imagen apaisada 16:9; viven en
-          GitHub Pages, en .../salmones-viz/scroll-assets/.
-       3. EL TITULO -> el texto del <p class="vg-ficha__titulo">.
-     Con 3 fichas la tercera se centra sola; para 4, copiar un bloque <a>.
-     CREDITOS: un <div class="vg-creditos__grupo"> por rol. El rol va en
-       vg-creditos__rol y cada persona en un vg-creditos__nombre.
-     PROVISIONAL: nombres cortos de las fichas (los de la carpeta PORTADAS)
-     y creditos armados con lo que consta en correos: CONFIRMAR CON UDP.
-     ================================================================== -->
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700;800&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
-.vg-mas{ background:#000 !important; padding:88px 4vw 100px !important; margin:0 !important; }
-.vg-mas__titulo{ font-family:'Roboto Condensed',sans-serif !important; font-weight:700 !important; font-size:clamp(1.6rem,2.6vw,2.4rem) !important; line-height:1.2 !important; letter-spacing:.02em !important; text-transform:uppercase !important; color:#b48603 !important; text-align:center !important; margin:0 0 64px !important; padding:0 !important; border:0 !important; }
-.vg-mas__grid{ display:grid !important; grid-template-columns:repeat(2,1fr) !important; gap:34px 6vw !important; max-width:1840px !important; margin:0 auto !important; padding:0 !important; }
-.vg-ficha{ position:relative !important; display:block !important; aspect-ratio:16/9 !important; overflow:hidden !important; background:#0d0d0d !important; text-decoration:none !important; margin:0 !important; padding:0 !important; border:0 !important; }
-.vg-mas__grid .vg-ficha:last-child:nth-child(odd){ grid-column:1 / -1 !important; justify-self:center !important; width:calc(50% - 3vw) !important; }
+.vg-mas{ background:#1b3a4b !important; padding:88px 4vw 100px !important; margin:0 !important; }
+.vg-mas__kicker{ font-family:'Roboto Condensed',sans-serif !important; font-weight:700 !important; font-size:11px !important; letter-spacing:3.5px !important; text-transform:uppercase !important; color:#3a9e9e !important; text-align:center !important; margin:0 0 14px !important; }
+.vg-mas__titulo{ font-family:'Roboto Condensed',sans-serif !important; font-weight:800 !important; font-size:clamp(1.8rem,3vw,2.6rem) !important; line-height:1.15 !important; color:#fff !important; text-align:center !important; margin:0 0 60px !important; padding:0 !important; border:0 !important; text-transform:none !important; letter-spacing:0 !important; }
+.vg-mas__grid{ display:grid !important; grid-template-columns:repeat(2,1fr) !important; gap:34px 4vw !important; max-width:1600px !important; margin:0 auto !important; padding:0 !important; }
+.vg-ficha{ position:relative !important; display:block !important; aspect-ratio:16/9 !important; overflow:hidden !important; background:#0d1b2a !important; text-decoration:none !important; margin:0 !important; padding:0 !important; border:0 !important; }
+.vg-mas__grid .vg-ficha:last-child:nth-child(odd){ grid-column:1 / -1 !important; justify-self:center !important; width:calc(50% - 2vw) !important; }
 .vg-ficha img{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; object-fit:cover !important; margin:0 !important; padding:0 !important; max-width:none !important; transition:transform .6s ease, filter .4s ease !important; }
 .vg-ficha:hover img{ transform:scale(1.03) !important; filter:brightness(1.08) !important; }
-.vg-ficha__titulo{ position:absolute !important; left:0 !important; right:0 !important; bottom:7% !important; z-index:2 !important; margin:0 !important; padding:0 6% !important; text-align:center !important; font-family:'Roboto Condensed',sans-serif !important; font-weight:700 !important; font-size:clamp(1.25rem,2.3vw,2.6rem) !important; line-height:1.1 !important; color:#f1ead2 !important; text-shadow:0 2px 14px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.5) !important; }
-.vg-ficha::after{ content:"" !important; position:absolute !important; left:0 !important; right:0 !important; bottom:0 !important; height:45% !important; background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.45) 100%) !important; z-index:1 !important; }
-.vg-ficha__icono{ position:absolute !important; top:3.5% !important; right:2.2% !important; z-index:2 !important; width:38px !important; height:38px !important; border-radius:6px !important; background:rgba(0,0,0,.55) !important; display:flex !important; align-items:center !important; justify-content:center !important; }
-.vg-ficha__icono svg{ width:20px !important; height:20px !important; display:block !important; }
-.vg-logo{ font-family:'Roboto',sans-serif !important; font-weight:700 !important; letter-spacing:-.04em !important; line-height:1 !important; color:#f5f1cf !important; text-align:center !important; margin:0 !important; }
-.vg-logo span{ color:#9a5a05 !important; }
-.vg-cierre{ background:#000 !important; padding:24px 24px 96px !important; margin:0 !important; }
+.vg-ficha::after{ content:"" !important; position:absolute !important; left:0 !important; right:0 !important; bottom:0 !important; height:42% !important; background:linear-gradient(180deg,rgba(13,27,42,0) 0%,rgba(13,27,42,.62) 100%) !important; z-index:1 !important; }
+.vg-ficha__titulo{ position:absolute !important; left:0 !important; right:0 !important; bottom:7% !important; z-index:2 !important; margin:0 !important; padding:0 6% !important; text-align:center !important; font-family:'Roboto Condensed',sans-serif !important; font-weight:800 !important; font-size:clamp(1.25rem,2.2vw,2.4rem) !important; line-height:1.1 !important; color:#fff !important; text-shadow:0 2px 14px rgba(13,27,42,.7) !important; }
+.vg-ficha__icono{ position:absolute !important; top:3.5% !important; right:2.2% !important; z-index:2 !important; width:38px !important; height:38px !important; border-radius:50% !important; background:#3a9e9e !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+.vg-ficha__icono svg{ width:18px !important; height:18px !important; display:block !important; }
+.vg-logo{ font-family:'Roboto',sans-serif !important; font-weight:700 !important; letter-spacing:-.04em !important; line-height:1 !important; color:#fff !important; text-align:center !important; margin:0 !important; }
+.vg-logo span{ color:#d68c5b !important; }
+.vg-cierre{ background:#1b3a4b !important; padding:24px 24px 96px !important; margin:0 !important; }
 .vg-cierre .vg-logo{ font-size:clamp(2.4rem,4.4vw,3.6rem) !important; }
-.vg-creditos{ background:#000 !important; padding:110px 24px 130px !important; margin:0 !important; text-align:center !important; }
-.vg-creditos__intro{ font-family:'Roboto',sans-serif !important; font-weight:700 !important; font-size:26px !important; line-height:1.2 !important; color:#b48603 !important; margin:0 0 56px !important; }
-.vg-creditos .vg-logo{ font-size:clamp(3.4rem,7vw,5.6rem) !important; margin:0 0 110px !important; }
-.vg-creditos__grupo{ margin:0 0 42px !important; }
-.vg-creditos__rol{ font-family:'Roboto',sans-serif !important; font-weight:700 !important; font-size:20px !important; line-height:34px !important; color:#b48603 !important; margin:0 !important; }
-.vg-creditos__nombre{ font-family:'Roboto',sans-serif !important; font-weight:300 !important; font-size:20px !important; line-height:34px !important; color:#e5dbc0 !important; margin:0 !important; }
+.vg-creditos{ background:#0d1b2a !important; padding:100px 24px 120px !important; margin:0 !important; text-align:center !important; }
+.vg-creditos__intro{ font-family:'Roboto Condensed',sans-serif !important; font-weight:700 !important; font-size:12px !important; letter-spacing:3.5px !important; text-transform:uppercase !important; line-height:1.4 !important; color:#3a9e9e !important; margin:0 0 26px !important; }
+.vg-creditos .vg-logo{ font-size:clamp(3.2rem,6.5vw,5.2rem) !important; margin:0 0 90px !important; }
+.vg-creditos__grupo{ margin:0 0 36px !important; }
+.vg-creditos__rol{ font-family:'Roboto Condensed',sans-serif !important; font-weight:700 !important; font-size:11px !important; letter-spacing:2.5px !important; text-transform:uppercase !important; line-height:1.4 !important; color:#3a9e9e !important; margin:0 0 8px !important; }
+.vg-creditos__nombre{ font-family:Georgia,'Times New Roman',serif !important; font-weight:400 !important; font-size:19px !important; line-height:1.6 !important; color:rgba(255,255,255,.88) !important; margin:0 !important; }
 @media (max-width:760px){
   .vg-mas{ padding:60px 18px 72px !important; }
-  .vg-mas__titulo{ margin:0 0 36px !important; }
+  .vg-mas__titulo{ margin:0 0 34px !important; }
   .vg-mas__grid{ grid-template-columns:1fr !important; gap:22px !important; }
   .vg-mas__grid .vg-ficha:last-child:nth-child(odd){ grid-column:auto !important; width:auto !important; }
   .vg-ficha__titulo{ font-size:1.4rem !important; }
-  .vg-creditos{ padding:80px 20px 96px !important; }
-  .vg-creditos .vg-logo{ margin:0 0 70px !important; }
-  .vg-creditos__intro, .vg-creditos__rol, .vg-creditos__nombre{ font-size:18px !important; }
+  .vg-creditos{ padding:76px 20px 90px !important; }
+  .vg-creditos .vg-logo{ margin:0 0 60px !important; }
+  .vg-creditos__nombre{ font-size:17px !important; }
 
 }</style>
 <section class="vg-mas">
+  <p class="vg-mas__kicker">Así nadan los salmones en Chile</p>
   <h2 class="vg-mas__titulo">Más de este especial</h2>
   <div class="vg-mas__grid">
     <a class="vg-ficha" href="https://salmoneswp.tremen.tech/2026/11/25/reportaje-1-relocalizaciones/">
