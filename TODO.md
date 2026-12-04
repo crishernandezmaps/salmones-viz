@@ -1,8 +1,26 @@
 # TODO — Salmones Viz
 
-_Actualizado 2026-11-26._
+_Actualizado 2026-12-04._
 
 ## Estado
+
+- **Sesion 2026-12-02 al 04 - R2, satelite de Google, entrega para cip.udp.cl y guion de cierre:**
+  - **Reportaje 2 montado** (post 206, `/2026/12/02/reportaje-2-momia-offshores/`); assets `r2-*` en
+    Pages (`6021074`). R1 (post 186) actualizado con las obs. de Valentina del 27-nov y enlaces al R2.
+    Diseno de los reportajes centralizado fuera del repo en `UDP/prototipos/comun/rp_base.py`.
+  - **`?embed=fusion` con satelite de Google** (`1a97f16`): `MapaFusionErasmoGoogle.jsx` (Maps
+    JavaScript API, zoom +1 respecto de MapLibre) con **respaldo automatico** a MapLibre + Esri si
+    Google falla (tope diario, key rechazada, script bloqueado, 12 s sin teselas); `?mapa=esri` lo
+    fuerza; MapLibre se carga lazy. Ahora se ven las jaulas de Erasmo 7. Proyecto GCP
+    `salmones-udp-mapas` (cuenta Tremen), key restringida a este Pages, **tope 333 cargas/dia**.
+    QA en post 186 escritorio + movil. Rollback: `git revert 1a97f16`.
+  - **Entrega para cip.udp.cl** (fuera del repo, `UDP/entrega_cip/`): cada pieza en version
+    **entrada** (= lo publicado en prueba) y **pagina** (+ CSS "modo pagina"), PDF instructivo y
+    **guion de edicion `.md`** para que el CIP edite con un asistente de IA (borrador, sin enviar).
+  - **Pendientes:** R3 (UDP lo envia ~04-12) -> montarlo, completar sec. 9 del guion, regenerar
+    entrega y cambiar fichas/enlaces "Lobby" (`#`); decision de cris: mapas/ilustraciones siguen en
+    este Pages y el satelite en el GCP de Tremen (el guion recomienda al CIP su propio GitHub).
+    Avisar a Valentina del satelite. Paginas de prueba 208-210 (borrador) por borrar.
 
 - **Sesion 2026-11-25 al 26 - graficos, montaje del Reportaje 1 y diseno de cierre:**
   - **Correos de Valentina al dia** (habia deuda desde el 20-oct). Desde nov-2026 el especial son
