@@ -1,11 +1,11 @@
 <!-- wp:html -->
 <!-- ######################################################################
-     ARTICULO "ASI NADAN LOS SALMONES EN CHILE"
+     ARTICULO "LAS AGUAS PROFUNDAS DE LA INDUSTRIA DEL SALMON"
      Guia rapida para editar este post. Buscar (Ctrl+F / Cmd+F) las marcas.
      ----------------------------------------------------------------------
      QUE SE PUEDE EDITAR Y DONDE:
 
-       "BLOQUE EDITABLE 1"  -> las 5 cajas de texto sobre la animacion inicial
+       "BLOQUE EDITABLE 1"  -> las 9 cajas de texto sobre la animacion inicial
        "BLOQUE EDITABLE 2"  -> los textos del cuerpo del reportaje
        "BLOQUE EDITABLE 3"  -> fichas de los reportajes y creditos (final)
        "PORTADA"            -> volanta, titulo y bajada de la apertura
@@ -24,7 +24,7 @@
      ###################################################################### -->
 <!--
   ============================================================================
-  UDP — "Asi nadan los salmones en Chile"  ·  POST SCROLLYTELLING (post ID 47)
+  UDP — "Las aguas profundas de la industria del salmon"  ·  POST SCROLLYTELLING (post ID 47)
   Fuente de verdad: salmones_viz/wordpress/post-standalone.html (repo Tremen)
   Deploy:  cat post-standalone.html | ssh root@46.224.221.33 \
              'docker exec -i salmones-wp wp post update 47 - --allow-root'
@@ -75,7 +75,7 @@ html { scrollbar-width:thin; scrollbar-color:#3a9e9e #0d1b2a; }
 html::-webkit-scrollbar { width:10px; height:10px; }
 html::-webkit-scrollbar-track { background:#0d1b2a; }
 html::-webkit-scrollbar-thumb { background:#3a9e9e; border-radius:6px; border:2px solid #0d1b2a; }
-.story-wrap { --story-color-deep:#0d1b2a; --story-color-dark:#1b3a4b; --story-color-teal:#3a9e9e; --story-color-sage:#f0f4f3; --story-color-white:#fff; --story-font-heading:'Roboto Condensed','Roboto',system-ui,sans-serif; --story-font-body:Georgia,'Times New Roman',serif; --story-font-ui:'Roboto',system-ui,sans-serif; --story-max-text:640px; margin:0; padding:0; overflow:visible; -webkit-font-smoothing:antialiased; scroll-behavior:smooth; }
+.story-wrap { --story-color-deep:#0d1b2a; --story-color-dark:#1b3a4b; --story-color-teal:#3a9e9e; --story-color-sage:#f0f4f3; --story-color-white:#fff; --story-font-heading:'Roboto Condensed','Roboto',system-ui,sans-serif; --story-font-body:'Roboto',system-ui,sans-serif; --story-font-ui:'Roboto',system-ui,sans-serif; --story-max-text:640px; margin:0; padding:0; overflow:visible; -webkit-font-smoothing:antialiased; scroll-behavior:smooth; }
 .story-wrap, .story-wrap *, .story-wrap *::before, .story-wrap *::after { box-sizing:border-box; }
 .story-wrap ::selection { background:rgba(58,158,158,0.35); color:inherit; }
 
@@ -187,22 +187,23 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 .sv-layer { position:absolute !important; inset:0; width:100% !important; height:100% !important; object-fit:cover !important; object-position:center; max-width:none !important; }
 .sv-scrim { position:absolute; left:0; right:0; top:0; height:42%; z-index:45; pointer-events:none; background:linear-gradient(180deg,rgba(11,33,46,0.42),rgba(11,33,46,0)); will-change:opacity; }
 .sv-hero { position:absolute; left:0; right:0; top:9vh; text-align:center; z-index:50; padding:0 22px; will-change:opacity,transform; }
+@media (min-width:768px) { .story-wrap .sv-hero h1 { max-width:24ch !important; } }
 .sv-hero .sv-kicker { font-family:var(--story-font-heading); font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#fff; opacity:0.92; margin-bottom:14px; text-shadow:0 1px 10px rgba(0,40,60,0.6); }
-.story-wrap .sv-hero h1 { font-family:var(--story-font-heading) !important; font-weight:900 !important; font-size:clamp(2.6rem,9vw,5.2rem) !important; line-height:1.04 !important; color:#fff !important; max-width:14ch; margin:0 auto !important; text-shadow:0 2px 22px rgba(0,30,50,0.6); }
-.sv-hero .sv-sub { margin-top:20px; font-family:var(--story-font-body); font-size:clamp(1.2rem,4.8vw,1.7rem); line-height:1.35; color:#fff; opacity:0.95; max-width:32ch; margin-left:auto; margin-right:auto; text-shadow:0 1px 12px rgba(0,30,50,0.55); }
+.story-wrap .sv-hero h1 { font-family:var(--story-font-heading) !important; font-weight:900 !important; font-size:clamp(32px,7vw,65.6px) !important; line-height:1.15 !important; color:#fff !important; max-width:14ch; margin:0 auto !important; text-shadow:0 2px 22px rgba(0,30,50,0.6); }
+.sv-hero .sv-sub { margin-top:20px; font-family:var(--story-font-body); font-size:clamp(19.2px,4.8vw,27.2px); line-height:1.35; color:#fff; opacity:0.95; max-width:32ch; margin-left:auto; margin-right:auto; text-shadow:0 1px 12px rgba(0,30,50,0.55); }
 .sv-cue { position:absolute; left:0; right:0; bottom:26px; text-align:center; z-index:50; font-family:var(--story-font-ui); font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#fff; opacity:0.85; will-change:opacity; }
 .sv-cue span { display:block; font-size:20px; margin-top:6px; animation:svBob 1.6s ease-in-out infinite; }
 @keyframes svBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
 /* ====== REPORTAJES EN PROFUNDIDAD (cards del cierre) ====== */
 .story-more { background:#eceff3; padding:64px 24px 72px; margin:0 !important; }
-.story-more__title { font-family:var(--story-font-heading) !important; font-size:clamp(1.5rem,3.4vw,2.3rem) !important; font-weight:800 !important; letter-spacing:0.5px; text-transform:uppercase; color:#2e3d52 !important; text-align:center !important; margin:0 0 42px !important; padding:0 !important; }
+.story-more__title { font-family:var(--story-font-heading) !important; font-size:clamp(24px,3.4vw,36.8px) !important; font-weight:800 !important; letter-spacing:0.5px; text-transform:uppercase; color:#2e3d52 !important; text-align:center !important; margin:0 0 42px !important; padding:0 !important; }
 .story-more__grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; max-width:1180px; margin:0 auto !important; }
 .story-wrap .story-more__card { display:block; background:#f7f8fa; border:1px solid #dfe3e8; padding:14px 14px 22px !important; margin:0 !important; text-decoration:none !important; color:inherit !important; transition:transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
 .story-wrap .story-more__card:hover { transform:translateY(-4px); box-shadow:0 12px 30px rgba(46,61,82,0.16); border-color:#c4ccd6; }
 .story-more__img { display:block; width:100%; aspect-ratio:1/1; background:#fff; overflow:hidden; margin-bottom:20px; }
 .story-more__img img { display:block; width:100%; height:100%; object-fit:cover; margin:0 !important; }
-.story-wrap .story-more__card h3 { font-family:var(--story-font-heading) !important; font-size:1.18rem !important; font-weight:800 !important; line-height:1.25 !important; color:#2e3d52 !important; margin:0 0 12px !important; padding:0 18px !important; text-align:left !important; }
-.story-wrap .story-more__card p { font-family:var(--story-font-heading) !important; font-size:1rem !important; line-height:1.5 !important; color:#4a5568 !important; margin:0 !important; padding:0 18px !important; text-align:left !important; max-width:none !important; }
+.story-wrap .story-more__card h3 { font-family:var(--story-font-heading) !important; font-size:18.88px !important; font-weight:800 !important; line-height:1.25 !important; color:#2e3d52 !important; margin:0 0 12px !important; padding:0 18px !important; text-align:left !important; }
+.story-wrap .story-more__card p { font-family:var(--story-font-heading) !important; font-size:16px !important; line-height:1.5 !important; color:#4a5568 !important; margin:0 !important; padding:0 18px !important; text-align:left !important; max-width:none !important; }
 @media (max-width:900px){
   .story-more__grid { grid-template-columns:1fr; gap:22px; max-width:520px; }
   .story-more { padding:48px 18px 56px; }
@@ -217,8 +218,8 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
    se alinea al medio con flex. Sin transform, para no arriesgar el sticky. */
 .sv-box { position:absolute; left:18.5%; right:18.5%; top:0; bottom:0; display:flex; align-items:center; justify-content:center; z-index:45; opacity:0; will-change:opacity; pointer-events:none; }
 .story-wrap .sv-box .sv-box__in { width:100%; background:rgba(195,195,195,0.72) !important; -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); padding:26px 34px !important; margin:0 !important; border-radius:2px; box-shadow:0 6px 26px rgba(7,22,34,0.22); }
-.story-wrap .sv-box h3 { font-family:var(--story-font-heading) !important; font-size:clamp(1.05rem,1.5vw,1.85rem) !important; font-weight:700 !important; letter-spacing:0.5px; color:#0d1b2a !important; margin:0 0 14px !important; padding:0 !important; text-align:center !important; text-transform:none !important; }
-.story-wrap .sv-box p { font-family:var(--story-font-body) !important; font-size:clamp(0.92rem,1.2vw,1.5rem) !important; line-height:1.55 !important; color:#0d1b2a !important; margin:0 0 10px !important; padding:0 !important; text-align:center !important; max-width:none !important; }
+.story-wrap .sv-box h3 { font-family:var(--story-font-heading) !important; font-size:clamp(16.8px,1.5vw,29.6px) !important; font-weight:700 !important; letter-spacing:0.5px; color:#0d1b2a !important; margin:0 0 14px !important; padding:0 !important; text-align:center !important; text-transform:none !important; }
+.story-wrap .sv-box p { font-family:var(--story-font-body) !important; font-size:clamp(14.72px,1.2vw,24px) !important; line-height:1.55 !important; color:#0d1b2a !important; margin:0 0 10px !important; padding:0 !important; text-align:center !important; max-width:none !important; }
 .story-wrap .sv-box p:last-child { margin-bottom:0 !important; }
 .story-wrap .sv-box .sv-box__prov { display:block; margin-top:12px !important; font-family:var(--story-font-ui) !important; font-size:11px !important; letter-spacing:1.5px; text-transform:uppercase; color:#8a4b00 !important; opacity:0.9; }
 /* Pantallas grandes (16 pulgadas o mas): la caja se acota en ancho para que la
@@ -226,27 +227,27 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 @media (min-width:1600px){
   .sv-box { left:0; right:0; }
   .story-wrap .sv-box .sv-box__in { max-width:1180px; margin:0 auto !important; padding:32px 44px !important; }
-  .story-wrap .sv-box h3 { font-size:2rem !important; margin:0 0 18px !important; }
-  .story-wrap .sv-box p { font-size:1.6rem !important; line-height:1.55 !important; }
+  .story-wrap .sv-box h3 { font-size:32px !important; margin:0 0 18px !important; }
+  .story-wrap .sv-box p { font-size:25.6px !important; line-height:1.55 !important; }
 }
 @media (max-width:767px){
   .sv-box { left:6%; right:6%; }
   .story-wrap .sv-box .sv-box__in { padding:16px 18px !important; }
-  .story-wrap .sv-box h3 { font-size:0.95rem !important; margin:0 0 10px !important; }
-  .story-wrap .sv-box p { font-size:0.86rem !important; line-height:1.45 !important; }
+  .story-wrap .sv-box h3 { font-size:15.2px !important; margin:0 0 10px !important; }
+  .story-wrap .sv-box p { font-size:24px !important; line-height:1.45 !important; }
 }
 .sv-beat { position:absolute; left:0; right:0; bottom:12%; z-index:40; padding:0 18px; text-align:center; will-change:opacity; }
-.story-wrap .sv-beat p { display:block; max-width:460px; margin:0 auto !important; background:rgba(7,22,34,0.62); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); color:#fff !important; font-family:var(--story-font-body) !important; font-size:clamp(1rem,4.2vw,1.2rem) !important; line-height:1.5 !important; padding:13px 19px; border-radius:6px; }
+.story-wrap .sv-beat p { display:block; max-width:460px; margin:0 auto !important; background:rgba(7,22,34,0.62); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); color:#fff !important; font-family:var(--story-font-body) !important; font-size:clamp(16px,4.2vw,19.2px) !important; line-height:1.5 !important; padding:13px 19px; border-radius:6px; }
 
 /* Data */
-.story-data { background:var(--story-color-white); padding:clamp(3rem,8vh,5rem) clamp(1.5rem,4vw,3rem); width:100% !important; }
-.story-data__grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:clamp(1.5rem,3vw,3rem); max-width:900px; margin:0 auto; text-align:center; }
+.story-data { background:var(--story-color-white); padding:clamp(48px,8vh,80px) clamp(24px,4vw,48px); width:100% !important; }
+.story-data__grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:clamp(24px,3vw,48px); max-width:900px; margin:0 auto; text-align:center; }
 .story-data__item { display:flex; flex-direction:column; align-items:center; }
-.story-data__value { font-family:var(--story-font-heading); font-size:clamp(2.5rem,5vw,3.5rem); font-weight:800; color:var(--story-color-dark); line-height:1; margin-bottom:0.5rem; }
+.story-data__value { font-family:var(--story-font-heading); font-size:clamp(40px,5vw,56px); font-weight:800; color:var(--story-color-dark); line-height:1; margin-bottom:8px; }
 .story-data__label { font-family:var(--story-font-ui); font-size:11px; text-transform:uppercase; letter-spacing:2px; color:var(--story-color-dark); opacity:0.4; }
 
 /* Text */
-.story-wrap .story-text { max-width:var(--story-max-text) !important; margin:0 auto !important; padding:clamp(3rem,8vh,6rem) clamp(1.5rem,4vw,2rem) !important; font-family:var(--story-font-body) !important; font-size:clamp(1.05rem,1.8vw,1.25rem) !important; line-height:1.85 !important; color:#2a2a2a; }
+.story-wrap .story-text { max-width:var(--story-max-text) !important; margin:0 auto !important; padding:clamp(48px,8vh,96px) clamp(24px,4vw,32px) !important; font-family:var(--story-font-body) !important; font-size:clamp(16.8px,1.8vw,20px) !important; line-height:1.85 !important; color:#2a2a2a; }
 .story-text--dark { background:var(--story-color-deep); color:rgba(255,255,255,0.85) !important; }
 .story-wrap .story-text p { margin:0 0 1.5em !important; font-family:inherit !important; font-size:inherit !important; line-height:inherit !important; }
 .story-wrap .story-text p:last-child { margin-bottom:0 !important; }
@@ -254,11 +255,11 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 .story-text--dropcap p:first-of-type::first-letter { float:left; font-family:var(--story-font-heading); font-size:5.2em; line-height:0.85; font-weight:700; margin-right:0.08em; margin-top:0.05em; color:var(--story-color-dark); }
 
 /* Heading */
-.story-wrap .story-heading { min-height:60vh; display:flex !important; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:clamp(4rem,12vh,8rem) clamp(1.5rem,4vw,3rem) !important; background:var(--story-color-sage); color:var(--story-color-deep); width:100% !important; }
+.story-wrap .story-heading { min-height:60vh; display:flex !important; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:clamp(64px,12vh,128px) clamp(24px,4vw,48px) !important; background:var(--story-color-sage); color:var(--story-color-deep); width:100% !important; }
 .story-heading--dark { background:var(--story-color-deep) !important; color:var(--story-color-white) !important; }
-.story-heading .story-kicker { font-family:var(--story-font-heading); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:4px; color:var(--story-color-teal); margin-bottom:1.5rem; }
-.story-wrap .story-heading h2, .story-wrap .story-heading .wp-block-heading { font-family:var(--story-font-heading) !important; font-weight:900 !important; font-size:clamp(1.8rem,4vw,3rem) !important; line-height:1.1 !important; margin:0 0 1rem !important; max-width:700px; color:inherit !important; }
-.story-heading .story-subtitle { font-family:var(--story-font-body); font-size:clamp(0.95rem,1.6vw,1.15rem); line-height:1.6; max-width:560px; margin:0 auto; opacity:0.6; }
+.story-heading .story-kicker { font-family:var(--story-font-heading); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:4px; color:var(--story-color-teal); margin-bottom:24px; }
+.story-wrap .story-heading h2, .story-wrap .story-heading .wp-block-heading { font-family:var(--story-font-heading) !important; font-weight:900 !important; font-size:clamp(28.8px,4vw,48px) !important; line-height:1.1 !important; margin:0 0 16px !important; max-width:700px; color:inherit !important; }
+.story-heading .story-subtitle { font-family:var(--story-font-body); font-size:clamp(15.2px,1.6vw,18.4px); line-height:1.6; max-width:560px; margin:0 auto; opacity:0.6; }
 
 /* Viz */
 .story-viz { position:relative; width:100% !important; height:100vh; background:var(--story-color-sage); overflow:hidden; }
@@ -266,15 +267,15 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 .story-viz iframe { position:absolute; top:0; left:0; width:100% !important; height:100% !important; border:0 !important; display:block; }
 
 /* Quote */
-.story-wrap .story-quote { min-height:50vh; display:flex !important; align-items:center; justify-content:center; background:var(--story-color-dark) !important; padding:clamp(4rem,10vh,8rem) clamp(1.5rem,4vw,3rem) !important; text-align:center; width:100% !important; }
-.story-wrap .story-quote blockquote { max-width:680px !important; margin:0 auto !important; font-family:var(--story-font-body) !important; font-style:italic; font-size:clamp(1.2rem,2.5vw,1.7rem) !important; line-height:1.6 !important; color:rgba(255,255,255,0.85) !important; border:none !important; padding:0 !important; background:none !important; }
-.story-wrap .story-quote blockquote::before { content:'\201C'; display:block; font-size:4rem; line-height:1; color:var(--story-color-teal); margin-bottom:0.5rem; }
+.story-wrap .story-quote { min-height:50vh; display:flex !important; align-items:center; justify-content:center; background:var(--story-color-dark) !important; padding:clamp(64px,10vh,128px) clamp(24px,4vw,48px) !important; text-align:center; width:100% !important; }
+.story-wrap .story-quote blockquote { max-width:680px !important; margin:0 auto !important; font-family:var(--story-font-body) !important; font-style:italic; font-size:clamp(19.2px,2.5vw,27.2px) !important; line-height:1.6 !important; color:rgba(255,255,255,0.85) !important; border:none !important; padding:0 !important; background:none !important; }
+.story-wrap .story-quote blockquote::before { content:'\201C'; display:block; font-size:64px; line-height:1; color:var(--story-color-teal); margin-bottom:8px; }
 .story-wrap .story-quote blockquote p { color:rgba(255,255,255,0.85) !important; font-family:inherit !important; font-size:inherit !important; }
-.story-wrap .story-quote cite { display:block; margin-top:1.5rem; font-family:var(--story-font-ui) !important; font-style:normal; font-size:13px; text-transform:uppercase; letter-spacing:2px; color:var(--story-color-teal) !important; }
+.story-wrap .story-quote cite { display:block; margin-top:24px; font-family:var(--story-font-ui) !important; font-style:normal; font-size:13px; text-transform:uppercase; letter-spacing:2px; color:var(--story-color-teal) !important; }
 
 /* Vignettes */
 .story-wrap .story-vignettes { display:grid !important; grid-template-columns:1fr 1fr !important; gap:0 !important; min-height:60vh; width:100% !important; flex-wrap:nowrap !important; }
-.story-vignettes__item { position:relative; overflow:hidden; display:flex !important; align-items:center !important; justify-content:center !important; padding:clamp(2rem,4vw,4rem) !important; min-height:40vh; flex-basis:auto !important; }
+.story-vignettes__item { position:relative; overflow:hidden; display:flex !important; align-items:center !important; justify-content:center !important; padding:clamp(32px,4vw,64px) !important; min-height:40vh; flex-basis:auto !important; }
 .story-vignettes__item img, .story-vignettes__item .wp-block-image { max-width:85% !important; max-height:70vh; object-fit:contain; }
 .story-vignettes__item figure { margin:0 !important; display:flex; align-items:center; justify-content:center; }
 .story-vignettes__item--white { background:#fff !important; }
@@ -282,13 +283,13 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 
 /* Credits */
 .story-draft-note { max-width:760px; margin:32px auto 0; padding:16px 20px; border:1px dashed #b08a5a; border-radius:6px; background:#fdf6ea; color:#6b4f2a; font-size:14px; line-height:1.55; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
-.story-credits { background:var(--story-color-deep); color:rgba(255,255,255,0.7); padding:clamp(3.5rem,9vh,5.5rem) clamp(1.5rem,5vw,3rem); width:100% !important; }
-.story-credits__inner { max-width:var(--story-max-text); margin:0 auto; padding:0 clamp(1.4rem,5vw,2rem); }
-.story-credits .story-kicker { font-family:var(--story-font-heading); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:3.5px; color:var(--story-color-teal); margin:0 0 0.9rem; }
-.story-credits p { font-family:var(--story-font-body); font-size:0.9rem; line-height:1.65; margin:0; color:rgba(255,255,255,0.6) !important; }
-.story-credits__grid { display:grid; grid-template-columns:1fr 1fr; gap:1.6rem 2rem; margin-top:2.5rem; padding-top:1.8rem; border-top:1px solid rgba(255,255,255,0.12); }
+.story-credits { background:var(--story-color-deep); color:rgba(255,255,255,0.7); padding:clamp(56px,9vh,88px) clamp(24px,5vw,48px); width:100% !important; }
+.story-credits__inner { max-width:var(--story-max-text); margin:0 auto; padding:0 clamp(22.4px,5vw,32px); }
+.story-credits .story-kicker { font-family:var(--story-font-heading); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:3.5px; color:var(--story-color-teal); margin:0 0 14.4px; }
+.story-credits p { font-family:var(--story-font-body); font-size:14.4px; line-height:1.65; margin:0; color:rgba(255,255,255,0.6) !important; }
+.story-credits__grid { display:grid; grid-template-columns:1fr 1fr; gap:25.6px 32px; margin-top:40px; padding-top:28.8px; border-top:1px solid rgba(255,255,255,0.12); }
 .story-credits__grid > div { min-width:0; }
-.story-credits__grid h4 { font-family:var(--story-font-ui); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--story-color-teal); opacity:0.85; margin:0 0 0.35rem; }
+.story-credits__grid h4 { font-family:var(--story-font-ui); font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:2px; color:var(--story-color-teal); opacity:0.85; margin:0 0 5.6px; }
 .story-credits__grid p { font-family:var(--story-font-ui) !important; font-size:15px !important; line-height:1.4 !important; color:rgba(255,255,255,0.85) !important; margin:0 !important; }
 
 /* Scroll animations */
@@ -331,6 +332,14 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
   .sv-bg--surface { background-image:linear-gradient(180deg,#d2dce0 0%,#a6b8c3 20%,#6a8a9c 46%,#436278 100%) !important; transform:none !important; }
   .sv-bg--deep { background-image:linear-gradient(180deg,#6a8a9c 0%,#4a6a7c 40%,#27414f 72%,#142c3a 100%) !important; transform:none !important; }
 }
+
+/* Cuerpo del especial (texto final UDP 04-12): intertitulos, grafico Flourish y lista de reportajes */
+.story-wrap .story-text h3, .story-wrap .story-text .wp-block-heading { font-family:var(--story-font-heading) !important; font-weight:800 !important; font-size:clamp(21.6px,2.3vw,28.8px) !important; line-height:1.2 !important; text-transform:uppercase !important; letter-spacing:.01em !important; color:var(--story-color-deep) !important; margin:0 0 .9em !important; padding:0 !important; border:0 !important; }
+.story-wrap .story-text ol { margin:0 0 1.4em !important; padding:0 0 0 1.4em !important; }
+.story-wrap .story-text li { margin:0 0 .7em !important; }
+.story-wrap .story-text a { color:var(--story-color-teal) !important; text-decoration:underline !important; text-underline-offset:3px !important; }
+.story-flourish { max-width:820px !important; margin:10px auto 60px !important; padding:0 20px !important; }
+@media (max-width:767px) { .story-wrap .story-text { font-size:24px !important; } }
 </style>
 <div class="story-wrap">
 <!-- /wp:html -->
@@ -473,252 +482,120 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
          Se editan los tres textos de abajo. No tocar el id ni las clases.
          ================================================================== -->
     <div class="sv-hero" id="sv-hero">
-      <div class="sv-kicker">Universidad Diego Portales</div>
-      <h1>Asi nadan los salmones en Chile</h1>
-      <div class="sv-sub">Cuatro decadas de una industria que transformo los mares del sur</div>
+      <div class="sv-kicker"></div>
+      <h1>LAS AGUAS PROFUNDAS DE LA INDUSTRIA DEL SALMÓN</h1>
+      <div class="sv-sub">CIP.UDP</div>
     </div>
     <!-- ==================================================================
          BLOQUE EDITABLE 1 de 3  -  CAJAS DE TEXTO DE LA INTRO (animacion)
          ------------------------------------------------------------------
-         Son las 5 cajas grises que aparecen sobre la animacion de apertura,
+         Son las 9 cajas grises que aparecen sobre la animacion de apertura,
          una por escena. De cada una se edita:
            - EL TITULO  -> el texto dentro de <h3>...</h3>  ("Bloque 1", etc.)
            - EL TEXTO   -> los parrafos <p>...</p>. Se pueden agregar o quitar
                            parrafos dentro de la misma caja.
-         NO tocar los id (sv-box1 ... sv-box5): el codigo de la animacion los
+         NO tocar los id (sv-box1 ... sv-box9): el codigo de la animacion los
          usa para saber cuando mostrar y ocultar cada caja.
          Si un texto queda muy largo, la caja crece y puede tapar la escena:
          conviene mantenerlos del largo que tienen hoy.
          Los rotulos "Bloque N" son PROVISIONALES (vienen de la maqueta).
          ================================================================== -->
     <div class="sv-box" id="sv-box1"><div class="sv-box__in">
-      <h3>Bloque 1</h3>
-      <p>El primer trimestre de 2026, las exportaciones totales en Chile cayeron en un 4,6%. Pero en el sur mas austral el panorama fue otro. En la Region de Los Lagos, las exportaciones crecieron en un 13,8% gracias al salmon. Lo mismo ocurrio en Aysen, con un aumento de un 16% gracias al mismo producto. En Magallanes, donde hay menos concesiones acuicolas, las exportaciones totales cayeron en un 0,5% por la baja en envios de productos quimicos y material de transporte, pero fue compensado por exportaciones de salmon.</p>
+      <p>Es el segundo producto más exportado después del cobre. Entre enero y julio de 2026, los envíos de salmón y productos derivados sumaron US$ 4 mil millones, un 5% más que el mismo periodo anterior.</p>
     </div></div>
     <div class="sv-box" id="sv-box2"><div class="sv-box__in">
-      <h3>Bloque 2</h3>
-      <p>El 2025 fue un ano record en las exportaciones de salmon, con mas de 107 millones de dolares. Solo lo supero el cobre, con 55.200 millones de dolares.</p>
-      <p>Segun estimaciones de los principales gremios salmoneros, la industria genera mas de 45.000 empleos directos. En 2024, de acuerdo con SalmonChile, la industria genero cerca de 86.000 trabajos en toda la cadena productiva. Entre los empresarios destacan que el salmon es la proteina animal que emite menos huella de carbono, que utilizan menos porciones de tierra, y que aprovecha mas la porcion comestible, en comparacion al sector ganadero.</p>
+      <p>Desde los años 80, la expansión de la industria ha sido explosiva. Primero en Los Lagos, después en Aysén y finalmente en la región de Magallanes, donde ya se han otorgado cerca de 130 concesiones. Actualmente, existen 1.318 concesiones repartidas en este extenso territorio. Un tercio de ellas, está ubicada en algún área ambientalmente protegida.</p>
     </div></div>
     <div class="sv-box" id="sv-box3"><div class="sv-box__in">
-      <h3>Bloque 3</h3>
-      <p>Sin embargo, los gremios consideran que la industria esta estancada. Estados Unidos, principal mercado del salmon chileno, subio los aranceles (...). Tambien acusan que la legislacion y regulacion chilena es engorrosa, lo que les dificultaria expandirse a nuevas aguas.</p>
-      <p>Asimismo, las empresas mas grandes enfrentan procesos por faltas ambientales, penales, comerciales (...)</p>
+      <p>A la par de ese dinámico crecimiento, las cifras económicas son sorprendentes. Números de la industria indican que toda la cadena productiva del salmón representa —entre aportes directos e indirectos— un 2,6% del PIB, generando más de 330 mil empleos.</p>
     </div></div>
-    <!-- TEXTO PROVISIONAL: el bloque 4 venia VACIO en la maqueta del cliente -->
     <div class="sv-box" id="sv-box4"><div class="sv-box__in">
-      <h3>Bloque 4</h3>
-      <p>Texto pendiente de entrega. Este parrafo ocupa el largo aproximado que tendra el bloque 4 para que el encuadre de la escena calce, y se reemplaza cuando llegue el contenido definitivo.</p>
-      <span class="sv-box__prov">Texto provisional</span>
+      <p>La historia del desarrollo salmonero en Chile tiene también una cara menos brillante. Un documentado historial de denuncias y sanciones por contaminación, sobreproducción y escapes de peces involucra a varios centros de producción.</p>
     </div></div>
-    <!-- TEXTO PROVISIONAL: el bloque 5 venia VACIO en la maqueta del cliente -->
     <div class="sv-box" id="sv-box5"><div class="sv-box__in">
-      <h3>Bloque 5</h3>
-      <p>Texto pendiente de entrega. Este parrafo ocupa el largo aproximado que tendra el bloque 5 para que el encuadre de la escena calce, y se reemplaza cuando llegue el contenido definitivo.</p>
-      <span class="sv-box__prov">Texto provisional</span>
+      <p>Pese a su exitoso desarrollo, sus representantes hablan de estancamiento y apuntan al sistema que las regula. Críticas que han tenido eco en figuras como la del expresidente Eduardo Frei, quien se ha sumado con dureza a esos cuestionamientos. En el actual gobierno de José Antonio Kast, sin embargo, el salmón parece nadar a favor de la corriente.</p>
     </div></div>
-    <!-- TEXTO PROVISIONAL: caja 6, pendiente de entrega -->
     <div class="sv-box" id="sv-box6"><div class="sv-box__in">
-      <h3>Bloque 6</h3>
-      <p>Texto pendiente de entrega. Este parrafo ocupa el largo aproximado que tendra el bloque 6 para que el encuadre de la escena calce, y se reemplaza cuando llegue el contenido definitivo.</p>
-      <span class="sv-box__prov">Texto provisional</span>
+      <p>La industria ha forjado un eficaz brazo de influencia para empujar sus intereses. Identificamos cerca de 2.000 reuniones de lobby que gremios o empresas han sostenido desde 2015 en reparticiones públicas, buscando destrabar materias regulatorias, entre otros asuntos.</p>
     </div></div>
-    <!-- TEXTO PROVISIONAL: caja 7, pendiente de entrega -->
     <div class="sv-box" id="sv-box7"><div class="sv-box__in">
-      <h3>Bloque 7</h3>
-      <p>Texto pendiente de entrega. Este parrafo ocupa el largo aproximado que tendra el bloque 7 para que el encuadre de la escena calce, y se reemplaza cuando llegue el contenido definitivo.</p>
-      <span class="sv-box__prov">Texto provisional</span>
+      <p>Una de esas materias —quizá la más urgente— son las relocalizaciones de centros de cultivo. Existen más de 300 esperando autorización para moverse de posición en busca de mejores condiciones de producción o salir de parques nacionales. Detectamos que al menos 60 de ellos arrastran sanciones o presentan condiciones reiteradas de falta de oxígeno en el agua donde producen.</p>
     </div></div>
-    <!-- TEXTO PROVISIONAL: caja 8, pendiente de entrega -->
     <div class="sv-box" id="sv-box8"><div class="sv-box__in">
-      <h3>Bloque 8</h3>
-      <p>Texto pendiente de entrega. Este parrafo ocupa el largo aproximado que tendra el bloque 8 para que el encuadre de la escena calce, y se reemplaza cuando llegue el contenido definitivo.</p>
-      <span class="sv-box__prov">Texto provisional</span>
+      <p>Para defender su posición en ciertas disputas, algunas salmoneras se han valido de informes de exfuncionarios que antes regulaban o fiscalizaban a la industria. Uno de ellos es el superintendente de Medio Ambiente, quien asumió en agosto pasado. Hasta 2023 fue jefe de litigios de la institución. En el intervalo elaboró informes para Australis y otras salmoneras, frente a las que ahora deberá inhabilitarse.</p>
+    </div></div>
+    <div class="sv-box" id="sv-box9"><div class="sv-box__in">
+      <p>La expansión salmonera hacia el sur ha dejado huella. Pusimos foco en las concesiones más australes de la Tierra. Con una trama financiera que atraviesa jurisdicciones offshore, un historial de malas prácticas y deterioro ambiental, estos centros operan en un territorio prístino y a metros de una momia kawésqar descubierta en 2006.</p>
     </div></div>
     <div class="sv-cue" id="sv-cue">Desliza<span>&#8595;</span></div>
   </div>
 </section>
 <!-- /wp:html -->
 
-<!-- BLOQUE EDITABLE 2 - TEXTO DEL REPORTAJE | TEXTO PROVISIONAL: reemplazar por el texto final -->
-<!-- wp:group {"className":"story-text story-text--dropcap scroll-fade"} -->
-<div class="wp-block-group story-text story-text--dropcap scroll-fade">
-<!-- wp:paragraph -->
-<p>En algun punto de los canales del sur, una estructura de jaulas flota amarrada al fondo. Desde el aire parece un tablero geometrico sobre el agua quieta. Bajo la superficie, en cambio, hay cientos de miles de salmones girando en circulos dentro de una malla que baja varios metros hacia la oscuridad. Escenas como esta se repiten mas de mil veces a lo largo de tres regiones, y llevan cuatro decadas multiplicandose.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Desde mediados de la decada de 1980, la industria salmonera en Chile ha experimentado un crecimiento sin precedentes. Lo que comenzo como un punado de concesiones en la Region de Los Lagos se ha expandido hasta convertirse en una de las principales industrias exportadoras del pais, con 1.346 centros de cultivo distribuidos entre Los Lagos, Aysen y Magallanes.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Chile es hoy el segundo mayor productor de salmon del mundo, solo detras de Noruega. Pero esa expansion no ha estado exenta de conflictos: denuncias ambientales, procesos por producir por sobre lo autorizado y operaciones en el borde mismo de las areas protegidas han marcado el camino de una industria que exporta por miles de millones de dolares al ano.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Este reportaje reconstruye ese avance a partir de los registros publicos de los organismos que fiscalizan la actividad. Los mapas que acompanan el texto permiten recorrer, concesion por concesion, donde se instalo la industria, que figuras de proteccion quedaron a su lado y que ocurrio cuando la produccion supero los limites que el propio Estado habia autorizado.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-
-<!-- IMAGENES PROVISIONALES -->
-<!-- wp:columns {"className":"story-vignettes"} -->
-<div class="wp-block-columns story-vignettes">
-<!-- wp:column {"className":"story-vignettes__item story-vignettes__item--white scroll-fade-left"} -->
-<div class="wp-block-column story-vignettes__item story-vignettes__item--white scroll-fade-left">
-<!-- wp:image {"sizeSlug":"full"} -->
-<figure class="wp-block-image size-full"><img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/Extra_01.webp" alt="Procesamiento de ovas de salmon"/></figure>
-<!-- /wp:image -->
-</div>
-<!-- /wp:column -->
-
-<!-- wp:column {"className":"story-vignettes__item story-vignettes__item--sage scroll-fade-right"} -->
-<div class="wp-block-column story-vignettes__item story-vignettes__item--sage scroll-fade-right">
-<!-- wp:image {"sizeSlug":"full"} -->
-<figure class="wp-block-image size-full"><img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/Extra_02.webp" alt="Estanques de cultivo de salmon"/></figure>
-<!-- /wp:image -->
-</div>
-<!-- /wp:column -->
-</div>
-<!-- /wp:columns -->
-
-<!-- TEXTO PROVISIONAL: reemplazar por el texto final del reportaje -->
+<!-- BLOQUE EDITABLE 2 - TEXTO DEL CUERPO (texto final UDP, Word 04-12) -->
 <!-- wp:group {"className":"story-text scroll-fade"} -->
 <div class="wp-block-group story-text scroll-fade">
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">¿A QUÉ VELOCIDAD SE HA EXPANDIDO LA INDUSTRIA?</h3>
+<!-- /wp:heading -->
+
 <!-- wp:paragraph -->
-<p>La primera concesion salmonera del sur de Chile se otorgo cuando la actividad todavia era una apuesta incierta. Cuatro decadas despues, el mapa de los canales patagonicos esta cubierto por un entramado de poligonos que avanza de norte a sur siguiendo el mismo patron: primero Los Lagos, despues Aysen y, en los ultimos anos, Magallanes.</p>
+<p>Los datos revelan periodos de expansión particularmente intensos. En la región de Los Lagos el número de concesiones se multiplicó en la década de 1990. Aysén experimentó su mayor crecimiento a partir del 2000. Por entonces, la región ofrecía aguas más frías y menos intervenidas y ya contaba con cerca de 160 concesiones otorgadas por el Estado. Hoy es la región con el mayor número de concesiones, con poco más de 700. Magallanes, en tanto, es la última frontera. El territorio tomó relevancia en 2010, luego de los estragos causados por el virus ISA. Aunque la expansión de la salmonicultura ha sido más gradual, hay casi 130 centros autorizados para funcionar y otros 50 que están a la espera de aprobación.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>El mapa que sigue permite seguir ese avance ano a ano. Cada punto que aparece corresponde a una concesion otorgada, y el ritmo con que se encienden en la pantalla es tambien el ritmo con que la industria fue ocupando el borde costero del sur.</p>
+<p>Este mapa permite seguir ese avance, año por año.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 
 <!-- wp:html -->
 <section class="story-viz">
-  <iframe src="https://crishernandezmaps.github.io/salmones-viz/?embed=timeline&v=10" width="100%" height="100%" frameborder="0" loading="lazy" allowfullscreen title="Timeline"></iframe>
+  <iframe src="https://crishernandezmaps.github.io/salmones-viz/?embed=timeline&v=10" width="100%" height="100%" frameborder="0" loading="lazy" allowfullscreen title="Evolucion de las concesiones salmoneras 1985-2025"></iframe>
 </section>
 <!-- /wp:html -->
 
-<!-- TEXTO PROVISIONAL: reemplazar por el texto final del reportaje -->
 <!-- wp:group {"className":"story-text scroll-fade"} -->
 <div class="wp-block-group story-text scroll-fade">
-<!-- wp:paragraph -->
-<p>Los datos revelan periodos de expansion particularmente intensos. En la Region de Los Lagos, el numero de concesiones se multiplico durante la decada de 1990 y los primeros anos de los 2000, hasta que la saturacion de los fiordos interiores y la crisis sanitaria del virus ISA obligaron a la industria a mirar mas al sur.</p>
-<!-- /wp:paragraph -->
+<!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">¿QUIÉN ES QUIÉN EN EL NEGOCIO SALMONERO?</h3>
+<!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Aysen experimento su mayor crecimiento a partir del ano 2000. La region ofrecia aguas mas frias, canales poco intervenidos y una fiscalizacion que debia cubrir un territorio inmenso con recursos acotados. En pocos anos concentro XX centros de cultivo, buena parte de ellos en zonas de dificil acceso.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Magallanes representa la frontera mas reciente. Aunque su crecimiento ha sido mas gradual, la region ha recibido una atencion creciente por parte de la industria, que ve en sus canales el ultimo espacio disponible para seguir expandiendose. Es tambien donde las figuras de proteccion cubren una mayor proporcion del territorio, lo que anticipa el conflicto que recorre el resto de este reportaje.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-
-<!-- TEXTO PROVISIONAL: reemplazar por el texto final del reportaje -->
-<!-- wp:group {"className":"story-text scroll-fade"} -->
-<div class="wp-block-group story-text scroll-fade">
-<!-- wp:paragraph -->
-<p>El borde costero del sur de Chile no es un espacio vacio. Sobre el mismo territorio conviven las concesiones de la industria, las areas marinas protegidas creadas por el Estado, los parques y reservas del sistema SNASPE y los espacios costeros marinos de pueblos originarios. En el papel, cada figura responde a una logica distinta. En el mapa, se superponen.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Al cruzar los registros geoespaciales del servicio de pesca con la cartografia de areas protegidas del Ministerio del Medio Ambiente, aparecen concesiones activas dentro o inmediatamente adyacentes a zonas que deberian estar resguardadas. El siguiente mapa permite recorrer esos casos uno por uno.</p>
+<p>Capitales chilenos, noruegos, japoneses y chinos están detrás de las más de 1.300 concesiones vigentes. La operación de gran parte de las salmoneras está apalancada además con créditos de bancos o intermediarios financieros, principalmente de origen extranjero: DNB Bank, Rabobank, Nordic Trustee o el Bank of China. Esos préstamos, a su vez, están garantizados entre otras cosas con hipotecas sobre las concesiones acuícolas —originalmente entregadas por el Estado— en manos de cada empresa. Pero, ¿cuánto vale una concesión o el derecho a explotarla? Revisamos decenas de documentos y detectamos que, por ejemplo, algunas de las concesiones más australes del mundo alcanzan un avalúo fiscal que oscila entre los $1.100 y los $1.400 millones.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 
 <!-- wp:html -->
-<section class="story-viz">
-  <iframe src="https://crishernandezmaps.github.io/salmones-viz/?embed=conflicto&v=10" width="100%" height="100%" frameborder="0" loading="lazy" allowfullscreen title="Conflicto"></iframe>
+<section class="story-flourish">
+  <div class="flourish-embed flourish-chart" data-src="visualisation/29963202"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/29963202/thumbnail" width="100%" alt="Concesiones salmoneras segun empresa"></noscript></div>
 </section>
 <!-- /wp:html -->
 
-<!-- TEXTO PROVISIONAL: reemplazar por el texto final del reportaje -->
 <!-- wp:group {"className":"story-text scroll-fade"} -->
 <div class="wp-block-group story-text scroll-fade">
 <!-- wp:paragraph -->
-<p>Los procesos sancionatorios por producir mas toneladas de salmon que las autorizadas son especialmente relevantes cuando ocurren cerca de una figura de proteccion. El exceso de biomasa en el agua se traduce en mayor carga organica sobre el fondo marino, mas uso de antibioticos y un riesgo mas alto de escapes, tres efectos que no se detienen en el limite administrativo de la concesion.</p>
+<p><em>Las aguas profundas de la industria del salmón</em> es un trabajo periodístico en el que se procesaron y analizaron miles de datos provenientes de casi 60 solicitudes de Transparencia, se realizaron más de 15 entrevistas con actores clave y se revisaron decenas de informes y documentos ambientales, legales y judiciales.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>De los centros revisados, XX registran procesos abiertos por este motivo y XX acumulan mas de una infraccion en el periodo analizado. En los casos destacados del mapa, la diferencia entre lo autorizado y lo producido alcanzo las XX toneladas, sin que ello implicara la suspension de las operaciones.</p>
+<p>Te invitamos a leer los reportajes de este especial:</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p>El patron que emerge no es el de un incidente aislado. Los casos se distribuyen a lo largo de las tres regiones y se repiten en distintas empresas del sector, lo que sugiere un problema estructural antes que una sucesion de excepciones.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-
-<!-- TEXTO PROVISIONAL: reemplazar por el texto final del reportaje -->
-<!-- wp:group {"className":"story-text scroll-fade"} -->
-<div class="wp-block-group story-text scroll-fade">
-<!-- wp:paragraph -->
-<p>La autorizacion de un centro de cultivo fija un tope de biomasa: la cantidad maxima de salmones que puede mantener en el agua al mismo tiempo. Ese numero no es arbitrario. Se calcula a partir de la capacidad del cuerpo de agua para asimilar los desechos que genera la produccion sin perder oxigeno ni alterar el fondo marino de forma irreversible.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Cuando ese tope se supera, la consecuencia no es inmediata ni visible desde la superficie. El sedimento bajo las jaulas se satura de materia organica, el oxigeno disminuye y la vida del fondo se reduce a las especies capaces de tolerar esas condiciones. Recuperar un fondo degradado puede tomar anos, incluso despues de que el centro deja de operar.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Aqui corresponde relatar el caso concreto que ancla el capitulo: que centro, que empresa, cuanto produjo por sobre lo autorizado, en que fecha, que resolvio el procedimiento sancionatorio y en cuanto tiempo. Es el punto del reportaje donde la cifra general se vuelve una historia con nombre.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-
-<!-- IMAGENES PROVISIONALES -->
-<!-- wp:columns {"className":"story-vignettes"} -->
-<div class="wp-block-columns story-vignettes">
-<!-- wp:column {"className":"story-vignettes__item story-vignettes__item--white scroll-fade-left"} -->
-<div class="wp-block-column story-vignettes__item story-vignettes__item--white scroll-fade-left">
-<!-- wp:image {"sizeSlug":"full"} -->
-<figure class="wp-block-image size-full"><img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/Extra_03.webp" alt="Faena en un centro de cultivo"/></figure>
-<!-- /wp:image -->
-</div>
-<!-- /wp:column -->
-
-<!-- wp:column {"className":"story-vignettes__item story-vignettes__item--sage scroll-fade-right"} -->
-<div class="wp-block-column story-vignettes__item story-vignettes__item--sage scroll-fade-right">
-<!-- wp:image {"sizeSlug":"full"} -->
-<figure class="wp-block-image size-full"><img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/Extra_04.webp" alt="Transporte de la produccion"/></figure>
-<!-- /wp:image -->
-</div>
-<!-- /wp:column -->
-</div>
-<!-- /wp:columns -->
-
-<!-- TEXTO PROVISIONAL: reemplazar por el texto final del reportaje -->
-<!-- wp:group {"className":"story-text scroll-fade"} -->
-<div class="wp-block-group story-text scroll-fade">
-<!-- wp:paragraph -->
-<p>Mas alla de las areas marinas, muchos centros operan en las inmediaciones de parques nacionales y reservas del Estado. La industria llega hasta el borde mismo de los ecosistemas resguardados por el Sistema Nacional de Areas Silvestres Protegidas, en zonas donde la unica presencia humana permanente suele ser la de las propias instalaciones de cultivo.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>La cercania plantea una pregunta que el marco regulatorio no resuelve del todo: hasta donde puede crecer una actividad productiva junto a un area creada precisamente para excluir la intervencion. En la practica, el limite de un parque termina donde empieza el agua, y es en el agua donde opera la salmonicultura.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>En este capitulo corresponde incorporar la voz de quienes habitan esas zonas: comunidades costeras, pueblos originarios con espacios marinos reconocidos, operadores turisticos y trabajadores de la propia industria, cuya subsistencia depende de la actividad que el reportaje examina.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-
-<!-- TEXTO PROVISIONAL: reemplazar por el texto final del reportaje -->
-<!-- wp:group {"className":"story-text scroll-fade"} -->
-<div class="wp-block-group story-text scroll-fade">
-<!-- wp:paragraph -->
-<p>Cuatro decadas despues de la primera concesion, la discusion ya no es si la industria salmonera transformo el sur de Chile, sino que parte de esa transformacion es reversible. Los mapas de este reportaje muestran el resultado acumulado de miles de decisiones administrativas tomadas de a una, cada una razonable en su momento y con un efecto conjunto que ninguna evaluo por separado.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Parrafo de cierre: la frase con que el reportaje deja al lector. Puede retomar la escena inicial de las jaulas flotando en el canal o proyectar lo que viene, segun decida el equipo periodistico.</p>
-<!-- /wp:paragraph -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list">
+<!-- wp:list-item -->
+<li>El largo brazo de influencia de la industria salmonera en Chile</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://salmoneswp.tremen.tech/2026/11/25/reportaje-1-relocalizaciones/">Cerca de 60 centros que esperan luz verde para relocalizar su operación han tenido problemas ambientales</a></li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://salmoneswp.tremen.tech/2026/12/02/reportaje-2-momia-offshores/">Una momia, inversionistas offshore y huella ambiental: el tenso historial de la operación salmonera más austral del mundo</a></li>
+<!-- /wp:list-item -->
+</ol>
+<!-- /wp:list -->
 </div>
 <!-- /wp:group -->
 
@@ -727,23 +604,23 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 <style>
 .vg-mas{ background:#1b3a4b !important; padding:88px 4vw 100px !important; margin:0 !important; }
 .vg-mas__kicker{ font-family:'Roboto Condensed',sans-serif !important; font-weight:700 !important; font-size:11px !important; letter-spacing:3.5px !important; text-transform:uppercase !important; color:#3a9e9e !important; text-align:center !important; margin:0 0 14px !important; }
-.vg-mas__titulo{ font-family:'Roboto Condensed',sans-serif !important; font-weight:800 !important; font-size:clamp(1.8rem,3vw,2.6rem) !important; line-height:1.15 !important; color:#fff !important; text-align:center !important; margin:0 0 60px !important; padding:0 !important; border:0 !important; text-transform:none !important; letter-spacing:0 !important; }
+.vg-mas__titulo{ font-family:'Roboto Condensed',sans-serif !important; font-weight:800 !important; font-size:clamp(28.8px,3vw,41.6px) !important; line-height:1.15 !important; color:#fff !important; text-align:center !important; margin:0 0 60px !important; padding:0 !important; border:0 !important; text-transform:none !important; letter-spacing:0 !important; }
 .vg-mas__grid{ display:grid !important; grid-template-columns:repeat(2,1fr) !important; gap:34px 4vw !important; max-width:1600px !important; margin:0 auto !important; padding:0 !important; }
 .vg-ficha{ position:relative !important; display:block !important; aspect-ratio:16/9 !important; overflow:hidden !important; background:#0d1b2a !important; text-decoration:none !important; margin:0 !important; padding:0 !important; border:0 !important; }
 .vg-mas__grid .vg-ficha:last-child:nth-child(odd){ grid-column:1 / -1 !important; justify-self:center !important; width:calc(50% - 2vw) !important; }
 .vg-ficha img{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; object-fit:cover !important; margin:0 !important; padding:0 !important; max-width:none !important; transition:transform .6s ease, filter .4s ease !important; }
 .vg-ficha:hover img{ transform:scale(1.03) !important; filter:brightness(1.08) !important; }
 .vg-ficha::after{ content:"" !important; position:absolute !important; left:0 !important; right:0 !important; bottom:0 !important; height:42% !important; background:linear-gradient(180deg,rgba(13,27,42,0) 0%,rgba(13,27,42,.62) 100%) !important; z-index:1 !important; }
-.vg-ficha__titulo{ position:absolute !important; left:0 !important; right:0 !important; bottom:7% !important; z-index:2 !important; margin:0 !important; padding:0 6% !important; text-align:center !important; font-family:'Roboto Condensed',sans-serif !important; font-weight:800 !important; font-size:clamp(1.25rem,2.2vw,2.4rem) !important; line-height:1.1 !important; color:#fff !important; text-shadow:0 2px 14px rgba(13,27,42,.7) !important; }
+.vg-ficha__titulo{ position:absolute !important; left:0 !important; right:0 !important; bottom:7% !important; z-index:2 !important; margin:0 !important; padding:0 6% !important; text-align:center !important; font-family:'Roboto Condensed',sans-serif !important; font-weight:800 !important; font-size:clamp(20px,2.2vw,38.4px) !important; line-height:1.1 !important; color:#fff !important; text-shadow:0 2px 14px rgba(13,27,42,.7) !important; }
 .vg-ficha__icono{ position:absolute !important; top:3.5% !important; right:2.2% !important; z-index:2 !important; width:38px !important; height:38px !important; border-radius:50% !important; background:#3a9e9e !important; display:flex !important; align-items:center !important; justify-content:center !important; }
 .vg-ficha__icono svg{ width:18px !important; height:18px !important; display:block !important; }
 .vg-logo{ font-family:'Roboto',sans-serif !important; font-weight:700 !important; letter-spacing:-.04em !important; line-height:1 !important; color:#fff !important; text-align:center !important; margin:0 !important; }
 .vg-logo span{ color:#d68c5b !important; }
 .vg-cierre{ background:#1b3a4b !important; padding:24px 24px 96px !important; margin:0 !important; }
-.vg-cierre .vg-logo{ font-size:clamp(2.4rem,4.4vw,3.6rem) !important; }
+.vg-cierre .vg-logo{ font-size:clamp(38.4px,4.4vw,57.6px) !important; }
 .vg-creditos{ background:#0d1b2a !important; padding:100px 24px 120px !important; margin:0 !important; text-align:center !important; }
 .vg-creditos__intro{ font-family:'Roboto Condensed',sans-serif !important; font-weight:700 !important; font-size:12px !important; letter-spacing:3.5px !important; text-transform:uppercase !important; line-height:1.4 !important; color:#3a9e9e !important; margin:0 0 26px !important; }
-.vg-creditos .vg-logo{ font-size:clamp(3.2rem,6.5vw,5.2rem) !important; margin:0 0 90px !important; }
+.vg-creditos .vg-logo{ font-size:clamp(51.2px,6.5vw,83.2px) !important; margin:0 0 90px !important; }
 .vg-creditos__grupo{ margin:0 0 36px !important; }
 .vg-creditos__rol{ font-family:'Roboto Condensed',sans-serif !important; font-weight:700 !important; font-size:11px !important; letter-spacing:2.5px !important; text-transform:uppercase !important; line-height:1.4 !important; color:#3a9e9e !important; margin:0 0 8px !important; }
 .vg-creditos__nombre{ font-family:Georgia,'Times New Roman',serif !important; font-weight:400 !important; font-size:19px !important; line-height:1.6 !important; color:rgba(255,255,255,.88) !important; margin:0 !important; }
@@ -758,7 +635,7 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 /* Metodologia (antes de los creditos) */
 .vg-metodo{ background:#0d1b2a !important; padding:100px 24px 30px !important; margin:0 !important; }
 .vg-metodo__inner{ max-width:720px !important; margin:0 auto !important; }
-.vg-metodo__titulo{ font-family:'Roboto Condensed',sans-serif !important; font-weight:800 !important; font-size:clamp(1.8rem,3vw,2.4rem) !important; line-height:1.15 !important; color:#fff !important; text-align:center !important; margin:0 0 40px !important; padding:0 !important; border:0 !important; }
+.vg-metodo__titulo{ font-family:'Roboto Condensed',sans-serif !important; font-weight:800 !important; font-size:clamp(28.8px,3vw,38.4px) !important; line-height:1.15 !important; color:#fff !important; text-align:center !important; margin:0 0 40px !important; padding:0 !important; border:0 !important; }
 .vg-metodo p{ font-family:Georgia,'Times New Roman',serif !important; font-size:18px !important; line-height:1.7 !important; color:rgba(255,255,255,.86) !important; margin:0 0 22px !important; text-align:left !important; }
 .vg-metodo a{ color:#3a9e9e !important; text-decoration:underline !important; text-underline-offset:3px !important; }
 .vg-metodo + .vg-creditos{ padding-top:70px !important; }
@@ -770,16 +647,21 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
   .vg-mas__titulo{ margin:0 0 34px !important; }
   .vg-mas__grid{ grid-template-columns:1fr !important; gap:22px !important; }
   .vg-mas__grid .vg-ficha:last-child:nth-child(odd){ grid-column:auto !important; width:auto !important; }
-  .vg-ficha__titulo{ font-size:1.4rem !important; }
+  .vg-ficha__titulo{ font-size:22.4px !important; }
   .vg-creditos{ padding:76px 20px 90px !important; }
   .vg-creditos .vg-logo{ margin:0 0 60px !important; }
   .vg-creditos__nombre{ font-size:17px !important; }
 
 }</style>
 <section class="vg-mas vg-mas--portadas">
-  <p class="vg-mas__kicker">Así nadan los salmones en Chile</p>
+  <p class="vg-mas__kicker">Las aguas profundas de la industria del salmón</p>
   <h2 class="vg-mas__titulo">Más de este especial</h2>
   <div class="vg-mas__grid">
+    <a class="vg-ficha" href="#">
+      <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-portada-lobby.webp" alt="" loading="lazy">
+      <span class="vg-ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></span>
+      <p class="vg-ficha__titulo">Lobby</p>
+    </a>
     <a class="vg-ficha" href="https://salmoneswp.tremen.tech/2026/11/25/reportaje-1-relocalizaciones/">
       <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-portada-reloc.webp" alt="" loading="lazy">
       <span class="vg-ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></span>
@@ -790,21 +672,18 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       <span class="vg-ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></span>
       <p class="vg-ficha__titulo">Momia y offshores</p>
     </a>
-    <a class="vg-ficha" href="#">
-      <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-portada-lobby.webp" alt="" loading="lazy">
-      <span class="vg-ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></span>
-      <p class="vg-ficha__titulo">Lobby</p>
-    </a>
   </div>
 </section>
 <section class="vg-metodo">
   <div class="vg-metodo__inner">
     <h2 class="vg-metodo__titulo">Metodología</h2>
-    <p>Los datos relativos a procesos sancionatorios, concesiones en áreas protegidas, sobreproducción, INFAs y relocalizaciones, se obtuvieron tras una treintena de solicitudes vía Ley de Transparencia a la Subsecretaría de Pesca y Acuicultura (Subpesca), el Servicio Nacional de Pesca y Acuicultura (Sernapesca), y a la Superintendencia de Medio Ambiente (SMA). El cruce de éstas bases de datos corresponde al trabajo propio del equipo. Asimismo, se descargaron los metadatos del visualizador público de Subpesca para obtener las coordenadas geográficas exactas de las concesiones.</p>
+    <p>Los datos relativos a procesos sancionatorios, concesiones en áreas protegidas, sobreproducción, INFAs y relocalizaciones, se obtuvieron por solicitudes vía Ley de Transparencia a la Subsecretaría de Pesca y Acuicultura (Subpesca), el Servicio Nacional de Pesca y Acuicultura (Sernapesca), la Subsecretaría para las Fuerzas Armadas y a la Superintendencia de Medio Ambiente (SMA). El cruce de estas bases de datos corresponde al trabajo propio del equipo. Asimismo, se descargaron los metadatos del visualizador público de Subpesca para obtener las coordenadas geográficas exactas de las concesiones.</p>
     <p>La sobreposición de concesiones en áreas protegidas se realizó mediante el cruce de las coordenadas de cada centro y los deslindes de los parques y reservas, disponibles en el Sistema de Información y Monitoreo de Biodiversidad del Ministerio de Medio Ambiente (Simbio).</p>
     <p>La correlación entre titulares de concesiones y sus respectivos grupos empresariales se realizó a través de un cruce entre los datos de la SMA, Subpesca y consulta manual de información pública relativa a grupos empresariales y sus filiales.</p>
     <p>Las audiencias de lobby se descargaron desde la plataforma de datos abiertos de Infolobby, administrado por el Consejo para la Transparencia.</p>
     <p>Las sesiones del Congreso se filtraron y sistematizaron manualmente, y están disponibles para consulta pública en los sitios <a href="https://www.camara.cl/" target="_blank" rel="noopener">camara.cl</a> y <a href="https://www.senado.cl/" target="_blank" rel="noopener">senado.cl</a>.</p>
+    <p>Para esta investigación periodística se realizaron 17 entrevistas a los actores del ecosistema de la salmonicultura: representantes gremiales, autoridades, activistas medioambientales y miembros de comunidades indígenas. Se hicieron, además, 60 solicitudes por Transparencia a distintos organismos del Estado y se revisaron decenas de documentos públicos: informes ambientales, escrituras legales, causas judiciales, contratos, memorias y balances financieros y otros.</p>
+    <p>Esta investigación periodística fue realizada con fondos del presupuesto regular del CIP.UDP y un aporte de la Universidad de Bergen, Noruega, a través de un convenio con la Facultad de Comunicación y Letras de la Universidad Diego Portales. Ese aporte fue utilizado en la construcción y montaje de esta web, incluyendo mapas, visualizaciones e ilustraciones, y no condiciona la línea editorial ni la independencia de nuestro trabajo investigativo.</p>
   </div>
 </section>
 <section class="vg-creditos">
@@ -838,7 +717,7 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
     <p class="vg-creditos__nombre">Magdalena Llanos</p>
   </div>
   <div class="vg-creditos__grupo">
-    <p class="vg-creditos__rol">Difusión</p>
+    <p class="vg-creditos__rol">Redes sociales</p>
     <p class="vg-creditos__nombre">Benjamín Castañeda</p>
     <p class="vg-creditos__nombre">Rocío Contreras</p>
     <p class="vg-creditos__nombre">Catalina Cárdenas</p>
@@ -849,6 +728,18 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 <!-- wp:html -->
 </div><!-- /.story-wrap -->
 <script>
+  /* cip.udp.cl: el tema imprime "php" antes del DOCTYPE y queda como texto suelto al inicio
+     del body (franja blanca arriba). Se borra solo ese texto; en otros sitios no hace nada. */
+  (function(){
+    var n = document.body ? document.body.firstChild : null;
+    while (n) {
+      var sig = n.nextSibling;
+      if (n.nodeType === 1) { break; }
+      if (n.nodeType === 3) { if (/^\s*php\s*$/.test(n.nodeValue)) { n.parentNode.removeChild(n); } }
+      n = sig;
+    }
+  })();
+
 (function() {
   /* ── animaciones de entrada (fade/zoom) ── */
   var observer = new IntersectionObserver(function(entries) {
@@ -897,8 +788,8 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
         jaulaLlena=g('sv-jaulaLlena'), jaulaEsc2=g('sv-jaulaEsc2'), jaulaEsc3=g('sv-jaulaEsc3'),
         fondo=g('sv-fondo'),
         hero=g('sv-hero'), beat1=g('sv-beat1'), beat2=g('sv-beat2'), beat3=g('sv-beat3'),
-        box1=g('sv-box1'), box2=g('sv-box2'), box3=g('sv-box3'), box4=g('sv-box4'), box5=g('sv-box5')
-        box6=g('sv-box6'), box7=g('sv-box7'), box8=g('sv-box8'),
+        box1=g('sv-box1'), box2=g('sv-box2'), box3=g('sv-box3'), box4=g('sv-box4'), box5=g('sv-box5'),
+        box6=g('sv-box6'), box7=g('sv-box7'), box8=g('sv-box8'), box9=g('sv-box9'),
         cue=g('sv-cue'), scrim=g('sv-scrim'), bgDeep=g('sv-bgDeep'), bgSurface=g('sv-bgSurface');
     var mMar1=g('m1-mar1'), mFiordo1=g('m1-fiordo1'), mFiordo1b=g('m1-fiordo1b'), mFiordo2=g('m1-fiordo2'),
         mMontana1=g('m1-montana1'), mMontana2=g('m1-montana2'),
@@ -970,14 +861,15 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       if(scrim) scrim.style.opacity = 1-seg(p,0.14,0.24);
       var beat=function(n,a,b,c,d){ if(n) n.style.opacity = Math.min(seg(p,a,b), 1-seg(p,c,d)); };
       /* 8 cajas tambien en la rama vieja (?introd=old): si no, quedan invisibles. */
-      beat(box1,0.140,0.175,0.205,0.235);
-      beat(box2,0.250,0.285,0.315,0.345);
-      beat(box3,0.360,0.390,0.420,0.445);
-      beat(box4,0.460,0.490,0.520,0.545);
-      beat(box5,0.560,0.590,0.620,0.645);
-      beat(box6,0.660,0.690,0.720,0.745);
-      beat(box7,0.760,0.790,0.820,0.845);
-      beat(box8,0.860,0.885,0.920,0.940);
+      beat(box1,0.140,0.162,0.200,0.222);
+      beat(box2,0.230,0.252,0.290,0.312);
+      beat(box3,0.320,0.342,0.380,0.402);
+      beat(box4,0.409,0.431,0.469,0.491);
+      beat(box5,0.499,0.521,0.559,0.581);
+      beat(box6,0.589,0.611,0.649,0.671);
+      beat(box7,0.678,0.701,0.738,0.760);
+      beat(box8,0.768,0.790,0.828,0.850);
+      beat(box9,0.858,0.880,0.918,0.940);
     }
 
     /* COLA VIEJA (jun-2026): se conserva para rollback con ?introm=old. */
@@ -1041,14 +933,15 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       if(scrim) scrim.style.opacity = 1-seg(p,0.14,0.24);
       var beatM=function(n,a,b,c,d){ if(n) n.style.opacity = Math.min(seg(p,a,b), 1-seg(p,c,d)); };
       /* 8 cajas tambien en la rama vieja (?introm=old): si no, quedan invisibles. */
-      beatM(box1,0.120,0.160,0.190,0.220);
-      beatM(box2,0.235,0.270,0.300,0.330);
-      beatM(box3,0.345,0.375,0.405,0.430);
-      beatM(box4,0.445,0.475,0.505,0.530);
-      beatM(box5,0.545,0.575,0.605,0.630);
-      beatM(box6,0.645,0.675,0.705,0.730);
-      beatM(box7,0.745,0.775,0.805,0.830);
-      beatM(box8,0.845,0.870,0.905,0.930);
+      beatM(box1,0.120,0.142,0.180,0.202);
+      beatM(box2,0.211,0.233,0.271,0.293);
+      beatM(box3,0.302,0.324,0.362,0.384);
+      beatM(box4,0.393,0.415,0.453,0.475);
+      beatM(box5,0.484,0.506,0.544,0.566);
+      beatM(box6,0.575,0.597,0.635,0.657);
+      beatM(box7,0.666,0.688,0.726,0.748);
+      beatM(box8,0.757,0.779,0.817,0.839);
+      beatM(box9,0.848,0.870,0.908,0.930);
     }
 
     /* ── INTRO MOVIL v35 — CAMARA FIJA + COLA CON LOS FRAMES DE LA MAQUETA (jul-2026) ──
@@ -1187,15 +1080,16 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       if(cue) cue.style.opacity = 1-seg(p,0.0444,0.1067);
       if(scrim) scrim.style.opacity = 1-seg(p,0.1244,0.2133);
       var beatM=function(n,a,b,c,d){ if(n) n.style.opacity = Math.min(seg(p,a,b), 1-seg(p,c,d)); };
-      /* 8 CAJAS - movil. La ultima sale antes de 0.938 para no tapar la linterna. */
-      beatM(box1,0.100,0.140,0.175,0.200);
-      beatM(box2,0.215,0.250,0.285,0.315);
-      beatM(box3,0.330,0.360,0.395,0.420);
-      beatM(box4,0.440,0.470,0.505,0.530);
-      beatM(box5,0.550,0.580,0.610,0.635);
-      beatM(box6,0.650,0.680,0.710,0.735);
-      beatM(box7,0.750,0.780,0.812,0.835);
-      beatM(box8,0.850,0.875,0.905,0.925);
+      /* 9 CAJAS - movil. La ultima sale antes de 0.938 para no tapar la linterna. */
+      beatM(box1,0.095,0.117,0.155,0.177);
+      beatM(box2,0.189,0.211,0.249,0.271);
+      beatM(box3,0.283,0.305,0.343,0.365);
+      beatM(box4,0.377,0.399,0.437,0.459);
+      beatM(box5,0.471,0.493,0.531,0.553);
+      beatM(box6,0.565,0.587,0.625,0.647);
+      beatM(box7,0.659,0.681,0.719,0.741);
+      beatM(box8,0.753,0.775,0.813,0.835);
+      beatM(box9,0.847,0.869,0.908,0.930);
     }
 
     /* Glow de ESCRITORIO: una posicion por frame, sin viajar entre ellas (mismo criterio que
@@ -1325,15 +1219,16 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       if(cue) cue.style.opacity = 1-seg(p,0.026,0.079);
       if(scrim) scrim.style.opacity = 1-seg(p,0.124,0.212);
       var bd=function(n,a,b,c,d){ if(n) n.style.opacity = Math.min(seg(p,a,b), 1-seg(p,c,d)); };
-      /* 8 CAJAS - escritorio. Una por escena; la cola 0.94-1 queda libre para la linterna. */
-      bd(box1,0.105,0.140,0.175,0.205);
-      bd(box2,0.225,0.255,0.290,0.320);
-      bd(box3,0.340,0.370,0.400,0.425);
-      bd(box4,0.440,0.470,0.500,0.525);
-      bd(box5,0.540,0.570,0.600,0.625);
-      bd(box6,0.640,0.670,0.700,0.725);
-      bd(box7,0.745,0.775,0.810,0.835);
-      bd(box8,0.855,0.880,0.915,0.935);
+      /* 9 CAJAS - escritorio. Una por escena; la cola 0.94-1 queda libre para la linterna. */
+      bd(box1,0.090,0.112,0.150,0.172);
+      bd(box2,0.184,0.206,0.244,0.266);
+      bd(box3,0.278,0.300,0.338,0.360);
+      bd(box4,0.372,0.394,0.432,0.454);
+      bd(box5,0.466,0.488,0.526,0.548);
+      bd(box6,0.560,0.582,0.620,0.642);
+      bd(box7,0.654,0.676,0.714,0.736);
+      bd(box8,0.748,0.770,0.808,0.830);
+      bd(box9,0.842,0.864,0.913,0.935);
     }
 
     // ESCRITORIO OFICIAL (hibrido): muestra la superficie-capas (.sv-frame-ds) + los frames
