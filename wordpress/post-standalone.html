@@ -68,8 +68,13 @@ html, body { overflow-x:clip; }
    barra reserva un gutter de ~15-30px que 100vw NO cubre -> franja blanca a la
    derecha en el full-bleed. En telefono real la barra es overlay (no afecta),
    asi que ocultarla es seguro y hace que vw == ancho visual completo. */
-html { scrollbar-width:none; -ms-overflow-style:none; }
-html::-webkit-scrollbar { display:none; width:0; height:0; }
+/* Barra de scroll VISIBLE (pedido UDP 02-12): fina y con los colores del especial.
+   En Windows ocupa ~10px: el full-bleed (100vw) queda bajo la barra y overflow-x:clip
+   evita el scroll horizontal. En Mac y telefonos la barra es overlay. */
+html { scrollbar-width:thin; scrollbar-color:#3a9e9e #0d1b2a; }
+html::-webkit-scrollbar { width:10px; height:10px; }
+html::-webkit-scrollbar-track { background:#0d1b2a; }
+html::-webkit-scrollbar-thumb { background:#3a9e9e; border-radius:6px; border:2px solid #0d1b2a; }
 .story-wrap { --story-color-deep:#0d1b2a; --story-color-dark:#1b3a4b; --story-color-teal:#3a9e9e; --story-color-sage:#f0f4f3; --story-color-white:#fff; --story-font-heading:'Roboto Condensed','Roboto',system-ui,sans-serif; --story-font-body:Georgia,'Times New Roman',serif; --story-font-ui:'Roboto',system-ui,sans-serif; --story-max-text:640px; margin:0; padding:0; overflow:visible; -webkit-font-smoothing:antialiased; scroll-behavior:smooth; }
 .story-wrap, .story-wrap *, .story-wrap *::before, .story-wrap *::after { box-sizing:border-box; }
 .story-wrap ::selection { background:rgba(58,158,158,0.35); color:inherit; }
@@ -133,6 +138,11 @@ main:has(.wp-block-post-content) ~ *,
   overflow:visible !important; border:0 !important;
 }
 
+/* cip.udp.cl (tema cip-udp-01): la cabecera es un <header> hijo directo del body (logo CIP +
+   menu + buscador) y el titulo de la pagina va en otra .row del mismo .container. */
+body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
+.container:has(.story-wrap) > .row:not(:has(.story-wrap)) { display:none !important; }
+
 /* ====== Neutralizar constructores visuales (Elementor y similares) ======
    Si el post se arma con Elementor, sus contenedores (.e-con / .e-con-inner)
    aplican padding vertical y max-width propios: eso mete una huincha blanca
@@ -178,8 +188,8 @@ main:has(.wp-block-post-content) ~ *,
 .sv-scrim { position:absolute; left:0; right:0; top:0; height:42%; z-index:45; pointer-events:none; background:linear-gradient(180deg,rgba(11,33,46,0.42),rgba(11,33,46,0)); will-change:opacity; }
 .sv-hero { position:absolute; left:0; right:0; top:9vh; text-align:center; z-index:50; padding:0 22px; will-change:opacity,transform; }
 .sv-hero .sv-kicker { font-family:var(--story-font-heading); font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#fff; opacity:0.92; margin-bottom:14px; text-shadow:0 1px 10px rgba(0,40,60,0.6); }
-.story-wrap .sv-hero h1 { font-family:var(--story-font-heading) !important; font-weight:900 !important; font-size:clamp(2rem,7vw,3.6rem) !important; line-height:1.06 !important; color:#fff !important; max-width:14ch; margin:0 auto !important; text-shadow:0 2px 22px rgba(0,30,50,0.6); }
-.sv-hero .sv-sub { margin-top:16px; font-family:var(--story-font-body); font-size:clamp(0.92rem,3.6vw,1.05rem); color:#fff; opacity:0.92; max-width:30ch; margin-left:auto; margin-right:auto; text-shadow:0 1px 12px rgba(0,30,50,0.55); }
+.story-wrap .sv-hero h1 { font-family:var(--story-font-heading) !important; font-weight:900 !important; font-size:clamp(2.6rem,9vw,5.2rem) !important; line-height:1.04 !important; color:#fff !important; max-width:14ch; margin:0 auto !important; text-shadow:0 2px 22px rgba(0,30,50,0.6); }
+.sv-hero .sv-sub { margin-top:20px; font-family:var(--story-font-body); font-size:clamp(1.2rem,4.8vw,1.7rem); line-height:1.35; color:#fff; opacity:0.95; max-width:32ch; margin-left:auto; margin-right:auto; text-shadow:0 1px 12px rgba(0,30,50,0.55); }
 .sv-cue { position:absolute; left:0; right:0; bottom:26px; text-align:center; z-index:50; font-family:var(--story-font-ui); font-size:11px; letter-spacing:3px; text-transform:uppercase; color:#fff; opacity:0.85; will-change:opacity; }
 .sv-cue span { display:block; font-size:20px; margin-top:6px; animation:svBob 1.6s ease-in-out infinite; }
 @keyframes svBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
@@ -530,17 +540,6 @@ main:has(.wp-block-post-content) ~ *,
 </section>
 <!-- /wp:html -->
 
-<!-- wp:html -->
-<section class="story-data">
-  <div class="story-data__grid">
-    <div class="story-data__item scroll-fade"><div class="story-data__value">1.346</div><div class="story-data__label">Centros de cultivo</div></div>
-    <div class="story-data__item scroll-fade"><div class="story-data__value">40</div><div class="story-data__label">Anos de expansion</div></div>
-    <div class="story-data__item scroll-fade"><div class="story-data__value">118</div><div class="story-data__label">Procesos sancionatorios</div></div>
-    <div class="story-data__item scroll-fade"><div class="story-data__value">3</div><div class="story-data__label">Regiones</div></div>
-  </div>
-</section>
-<!-- /wp:html -->
-
 <!-- BLOQUE EDITABLE 2 - TEXTO DEL REPORTAJE | TEXTO PROVISIONAL: reemplazar por el texto final -->
 <!-- wp:group {"className":"story-text story-text--dropcap scroll-fade"} -->
 <div class="wp-block-group story-text story-text--dropcap scroll-fade">
@@ -583,23 +582,6 @@ main:has(.wp-block-post-content) ~ *,
 </div>
 <!-- /wp:columns -->
 
-<!-- TITULAR PROVISIONAL -->
-<!-- wp:group {"className":"story-heading scroll-fade"} -->
-<div class="wp-block-group story-heading scroll-fade">
-<!-- wp:paragraph {"className":"story-kicker"} -->
-<p class="story-kicker">Capitulo 1</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Cuatro decadas de expansion</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"story-subtitle"} -->
-<p class="story-subtitle">La evolucion de las concesiones salmoneras en Los Lagos, Aysen y Magallanes entre 1985 y 2025.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-
 <!-- TEXTO PROVISIONAL: reemplazar por el texto final del reportaje -->
 <!-- wp:group {"className":"story-text scroll-fade"} -->
 <div class="wp-block-group story-text scroll-fade">
@@ -636,34 +618,6 @@ main:has(.wp-block-post-content) ~ *,
 </div>
 <!-- /wp:group -->
 
-<!-- CITA PROVISIONAL: reemplazar por una cita real del reportaje -->
-<!-- wp:group {"className":"story-quote scroll-fade"} -->
-<div class="wp-block-group story-quote scroll-fade">
-<!-- wp:quote -->
-<blockquote class="wp-block-quote"><!-- wp:paragraph -->
-<p>Aqui va una cita textual de la fuente entrevistada: un investigador, un funcionario del servicio fiscalizador o un dirigente de la comunidad afectada. Conviene que sea una frase corta y con voz propia, no una explicacion tecnica.</p>
-<!-- /wp:paragraph --><cite>Nombre de la fuente, cargo</cite></blockquote>
-<!-- /wp:quote -->
-</div>
-<!-- /wp:group -->
-
-<!-- TITULAR PROVISIONAL -->
-<!-- wp:group {"className":"story-heading scroll-fade"} -->
-<div class="wp-block-group story-heading scroll-fade">
-<!-- wp:paragraph {"className":"story-kicker"} -->
-<p class="story-kicker">Capitulo 2</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Donde la industria toca lo protegido</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"story-subtitle"} -->
-<p class="story-subtitle">Concesiones activas junto a areas marinas protegidas, denuncias y procesos sancionatorios.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-
 <!-- TEXTO PROVISIONAL: reemplazar por el texto final del reportaje -->
 <!-- wp:group {"className":"story-text scroll-fade"} -->
 <div class="wp-block-group story-text scroll-fade">
@@ -696,34 +650,6 @@ main:has(.wp-block-post-content) ~ *,
 
 <!-- wp:paragraph -->
 <p>El patron que emerge no es el de un incidente aislado. Los casos se distribuyen a lo largo de las tres regiones y se repiten en distintas empresas del sector, lo que sugiere un problema estructural antes que una sucesion de excepciones.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
-
-<!-- CITA PROVISIONAL: reemplazar por una cita real del reportaje -->
-<!-- wp:group {"className":"story-quote scroll-fade"} -->
-<div class="wp-block-group story-quote scroll-fade">
-<!-- wp:quote -->
-<blockquote class="wp-block-quote"><!-- wp:paragraph -->
-<p>Segunda cita del reportaje. Puede ser la respuesta de la empresa o del organismo fiscalizador a los hallazgos descritos mas arriba, para equilibrar la voz de la investigacion con la de los actores aludidos.</p>
-<!-- /wp:paragraph --><cite>Nombre de la fuente, cargo</cite></blockquote>
-<!-- /wp:quote -->
-</div>
-<!-- /wp:group -->
-
-<!-- TITULAR PROVISIONAL -->
-<!-- wp:group {"className":"story-heading scroll-fade"} -->
-<div class="wp-block-group story-heading scroll-fade">
-<!-- wp:paragraph {"className":"story-kicker"} -->
-<p class="story-kicker">Capitulo 3</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Producir por sobre el limite</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"story-subtitle"} -->
-<p class="story-subtitle">Que ocurre cuando un centro supera la biomasa autorizada y como responde la fiscalizacion.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
@@ -765,23 +691,6 @@ main:has(.wp-block-post-content) ~ *,
 <!-- /wp:column -->
 </div>
 <!-- /wp:columns -->
-
-<!-- TITULAR PROVISIONAL -->
-<!-- wp:group {"className":"story-heading scroll-fade"} -->
-<div class="wp-block-group story-heading scroll-fade">
-<!-- wp:paragraph {"className":"story-kicker"} -->
-<p class="story-kicker">Capitulo 4</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">La frontera sur</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"story-subtitle"} -->
-<p class="story-subtitle">Los centros de cultivo frente a los parques y reservas del Estado.</p>
-<!-- /wp:paragraph -->
-</div>
-<!-- /wp:group -->
 
 <!-- TEXTO PROVISIONAL: reemplazar por el texto final del reportaje -->
 <!-- wp:group {"className":"story-text scroll-fade"} -->
@@ -838,7 +747,25 @@ main:has(.wp-block-post-content) ~ *,
 .vg-creditos__grupo{ margin:0 0 36px !important; }
 .vg-creditos__rol{ font-family:'Roboto Condensed',sans-serif !important; font-weight:700 !important; font-size:11px !important; letter-spacing:2.5px !important; text-transform:uppercase !important; line-height:1.4 !important; color:#3a9e9e !important; margin:0 0 8px !important; }
 .vg-creditos__nombre{ font-family:Georgia,'Times New Roman',serif !important; font-weight:400 !important; font-size:19px !important; line-height:1.6 !important; color:rgba(255,255,255,.88) !important; margin:0 !important; }
+
+/* Fichas con la PORTADA COMPLETA (pedido UDP 02-12): cuadradas, 3 columnas, titulo debajo */
+.vg-mas--portadas .vg-mas__grid{ grid-template-columns:repeat(3,1fr) !important; max-width:1240px !important; gap:32px 2.4vw !important; }
+.vg-mas--portadas .vg-mas__grid .vg-ficha:last-child:nth-child(odd){ grid-column:auto !important; width:auto !important; justify-self:stretch !important; }
+.vg-mas--portadas .vg-ficha{ aspect-ratio:auto !important; overflow:visible !important; background:transparent !important; }
+.vg-mas--portadas .vg-ficha img{ position:static !important; display:block !important; width:100% !important; height:auto !important; aspect-ratio:1/1 !important; object-fit:cover !important; background:#fff !important; }
+.vg-mas--portadas .vg-ficha::after{ display:none !important; }
+.vg-mas--portadas .vg-ficha__titulo{ position:static !important; padding:16px 4px 0 !important; text-shadow:none !important; }
+/* Metodologia (antes de los creditos) */
+.vg-metodo{ background:#0d1b2a !important; padding:100px 24px 30px !important; margin:0 !important; }
+.vg-metodo__inner{ max-width:720px !important; margin:0 auto !important; }
+.vg-metodo__titulo{ font-family:'Roboto Condensed',sans-serif !important; font-weight:800 !important; font-size:clamp(1.8rem,3vw,2.4rem) !important; line-height:1.15 !important; color:#fff !important; text-align:center !important; margin:0 0 40px !important; padding:0 !important; border:0 !important; }
+.vg-metodo p{ font-family:Georgia,'Times New Roman',serif !important; font-size:18px !important; line-height:1.7 !important; color:rgba(255,255,255,.86) !important; margin:0 0 22px !important; text-align:left !important; }
+.vg-metodo a{ color:#3a9e9e !important; text-decoration:underline !important; text-underline-offset:3px !important; }
+.vg-metodo + .vg-creditos{ padding-top:70px !important; }
 @media (max-width:760px){
+  .vg-mas--portadas .vg-mas__grid{ grid-template-columns:1fr !important; }
+  .vg-metodo{ padding:72px 20px 20px !important; }
+  .vg-metodo p{ font-size:16.5px !important; }
   .vg-mas{ padding:60px 18px 72px !important; }
   .vg-mas__titulo{ margin:0 0 34px !important; }
   .vg-mas__grid{ grid-template-columns:1fr !important; gap:22px !important; }
@@ -849,50 +776,72 @@ main:has(.wp-block-post-content) ~ *,
   .vg-creditos__nombre{ font-size:17px !important; }
 
 }</style>
-<section class="vg-mas">
+<section class="vg-mas vg-mas--portadas">
   <p class="vg-mas__kicker">Así nadan los salmones en Chile</p>
   <h2 class="vg-mas__titulo">Más de este especial</h2>
   <div class="vg-mas__grid">
     <a class="vg-ficha" href="https://salmoneswp.tremen.tech/2026/11/25/reportaje-1-relocalizaciones/">
-      <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-card-reloc.webp" alt="" loading="lazy">
+      <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-portada-reloc.webp" alt="" loading="lazy">
       <span class="vg-ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></span>
       <p class="vg-ficha__titulo">Relocalizaciones</p>
     </a>
-    <a class="vg-ficha" href="#">
-      <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-card-momia.webp" alt="" loading="lazy">
+    <a class="vg-ficha" href="https://salmoneswp.tremen.tech/2026/12/02/reportaje-2-momia-offshores/">
+      <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-portada-momia.webp" alt="" loading="lazy">
       <span class="vg-ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></span>
       <p class="vg-ficha__titulo">Momia y offshores</p>
     </a>
     <a class="vg-ficha" href="#">
-      <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-card-lobby.webp" alt="" loading="lazy">
+      <img src="https://crishernandezmaps.github.io/salmones-viz/scroll-assets/r-portada-lobby.webp" alt="" loading="lazy">
       <span class="vg-ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></span>
       <p class="vg-ficha__titulo">Lobby</p>
     </a>
+  </div>
+</section>
+<section class="vg-metodo">
+  <div class="vg-metodo__inner">
+    <h2 class="vg-metodo__titulo">Metodología</h2>
+    <p>Los datos relativos a procesos sancionatorios, concesiones en áreas protegidas, sobreproducción, INFAs y relocalizaciones, se obtuvieron tras una treintena de solicitudes vía Ley de Transparencia a la Subsecretaría de Pesca y Acuicultura (Subpesca), el Servicio Nacional de Pesca y Acuicultura (Sernapesca), y a la Superintendencia de Medio Ambiente (SMA). El cruce de éstas bases de datos corresponde al trabajo propio del equipo. Asimismo, se descargaron los metadatos del visualizador público de Subpesca para obtener las coordenadas geográficas exactas de las concesiones.</p>
+    <p>La sobreposición de concesiones en áreas protegidas se realizó mediante el cruce de las coordenadas de cada centro y los deslindes de los parques y reservas, disponibles en el Sistema de Información y Monitoreo de Biodiversidad del Ministerio de Medio Ambiente (Simbio).</p>
+    <p>La correlación entre titulares de concesiones y sus respectivos grupos empresariales se realizó a través de un cruce entre los datos de la SMA, Subpesca y consulta manual de información pública relativa a grupos empresariales y sus filiales.</p>
+    <p>Las audiencias de lobby se descargaron desde la plataforma de datos abiertos de Infolobby, administrado por el Consejo para la Transparencia.</p>
+    <p>Las sesiones del Congreso se filtraron y sistematizaron manualmente, y están disponibles para consulta pública en los sitios <a href="https://www.camara.cl/" target="_blank" rel="noopener">camara.cl</a> y <a href="https://www.senado.cl/" target="_blank" rel="noopener">senado.cl</a>.</p>
   </div>
 </section>
 <section class="vg-creditos">
   <p class="vg-creditos__intro">Una investigación del</p>
   <p class="vg-logo">CIP.<span>udp</span></p>
   <div class="vg-creditos__grupo">
-    <p class="vg-creditos__rol">Dirección</p>
+    <p class="vg-creditos__rol">Dirección y edición</p>
     <p class="vg-creditos__nombre">Alberto Arellano</p>
-  </div>
-  <div class="vg-creditos__grupo">
-    <p class="vg-creditos__rol">Coordinación editorial y datos</p>
-    <p class="vg-creditos__nombre">Valentina de Marval</p>
   </div>
   <div class="vg-creditos__grupo">
     <p class="vg-creditos__rol">Investigación</p>
     <p class="vg-creditos__nombre">Valentina de Marval</p>
-    <p class="vg-creditos__nombre">[Por confirmar]</p>
+    <p class="vg-creditos__nombre">Alberto Arellano</p>
   </div>
   <div class="vg-creditos__grupo">
-    <p class="vg-creditos__rol">Ilustraciones y diseño</p>
+    <p class="vg-creditos__rol">Datos y visualizaciones</p>
+    <p class="vg-creditos__nombre">Valentina de Marval</p>
+    <p class="vg-creditos__nombre">Cristian Hernández</p>
+  </div>
+  <div class="vg-creditos__grupo">
+    <p class="vg-creditos__rol">Ilustraciones</p>
     <p class="vg-creditos__nombre">Constanza Rojas</p>
   </div>
   <div class="vg-creditos__grupo">
-    <p class="vg-creditos__rol">Visualizaciones y montaje web</p>
-    <p class="vg-creditos__nombre">Cristian Hernández (Tremen)</p>
+    <p class="vg-creditos__rol">Programación web</p>
+    <p class="vg-creditos__nombre">Cristian Hernández</p>
+  </div>
+  <div class="vg-creditos__grupo">
+    <p class="vg-creditos__rol">Ayudantes de investigación</p>
+    <p class="vg-creditos__nombre">Juan José Leyton</p>
+    <p class="vg-creditos__nombre">Magdalena Llanos</p>
+  </div>
+  <div class="vg-creditos__grupo">
+    <p class="vg-creditos__rol">Difusión</p>
+    <p class="vg-creditos__nombre">Benjamín Castañeda</p>
+    <p class="vg-creditos__nombre">Rocío Contreras</p>
+    <p class="vg-creditos__nombre">Catalina Cárdenas</p>
   </div>
 </section>
 <!-- /wp:html -->
