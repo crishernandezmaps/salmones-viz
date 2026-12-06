@@ -574,22 +574,35 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
   <div class="story-graf story-graf--flourish"><div class="flourish-embed flourish-chart" data-src="visualisation/29963202"></div><noscript><img src="https://public.flourish.studio/visualisation/29963202/thumbnail" width="100%" alt="Concesiones salmoneras segun empresa"></noscript></div>
   <div class="story-graf story-graf--tremen"><iframe data-src="https://crishernandezmaps.github.io/salmones-viz/?embed=concesiones" title="Concesiones salmoneras segun empresa" frameborder="0"></iframe></div>
   <script>
+  /* Interruptor del grafico: data-flourish="on" (Flourish) u "off" (grafico propio).
+     Se quita de inmediato el que no se usa, y el elegido se carga recien cuando la seccion
+     entra en pantalla: asi la animacion de las barras ocurre a la vista del lector. */
   (function(){
     var caja = document.currentScript ? document.currentScript.parentNode : document.querySelector('.story-flourish');
     if (!caja) { return; }
     var usarFlourish = (caja.getAttribute('data-flourish') || 'on') !== 'off';
     var flo = caja.querySelector('.story-graf--flourish');
     var nuestro = caja.querySelector('.story-graf--tremen');
-    if (usarFlourish) {
-      if (nuestro) { nuestro.parentNode.removeChild(nuestro); }
-      var js = document.createElement('script');
-      js.src = 'https://public.flourish.studio/resources/embed.js';
-      document.body.appendChild(js);
-    } else {
-      if (flo) { flo.parentNode.removeChild(flo); }
-      var fr = nuestro ? nuestro.querySelector('iframe') : null;
-      if (fr) { fr.src = fr.getAttribute('data-src'); }
+    if (usarFlourish) { if (nuestro) { nuestro.parentNode.removeChild(nuestro); } }
+    else { if (flo) { flo.parentNode.removeChild(flo); } }
+    var listo = false;
+    function cargar() {
+      if (listo) { return; }
+      listo = true;
+      if (usarFlourish) {
+        var js = document.createElement('script');
+        js.src = 'https://public.flourish.studio/resources/embed.js';
+        document.body.appendChild(js);
+      } else {
+        var fr = nuestro ? nuestro.querySelector('iframe') : null;
+        if (fr) { fr.src = fr.getAttribute('data-src'); }
+      }
     }
+    if (!('IntersectionObserver' in window)) { cargar(); return; }
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){ if (e.isIntersecting) { cargar(); obs.disconnect(); } });
+    }, { threshold: 0.2 });
+    obs.observe(caja);
   })();
   </script>
 </section>
