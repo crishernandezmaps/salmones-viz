@@ -348,7 +348,7 @@ function RegionMap({ region, visibleCentros, centrosWithYear, currentYear, globa
             return <circle cx={x} cy={y} r='2.5' fill='#e07b39' />
           })()}
           {staticLabels.map(y => (
-            <text key={y} x={cp.l + ((y - YEAR_MIN) / (YEAR_MAX - YEAR_MIN)) * pw} y={CH - 2} fill='rgba(27,58,75,0.35)' fontSize='7' textAnchor='middle'>{y}</text>
+            <text key={y} x={cp.l + ((y - YEAR_MIN) / (YEAR_MAX - YEAR_MIN)) * pw} y={CH - 2} fill='rgba(27,58,75,0.35)' fontSize='7' textAnchor={y === YEAR_MAX ? 'end' : 'middle'}>{y}</text>
           ))}
         </svg>
       </div>
