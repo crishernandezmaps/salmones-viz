@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Datos: concesiones por empresa/holding (fuente: Subpesca + SMA via Ley de Transparencia).
+// Datos: concesiones por empresa/holding. Fuente: Subpesca (visualizador de mapas, oct-2026).
+// Nombres, porcentajes y fuente alineados con el grafico Flourish 29963202 del especial (06-12).
 // Cifras entregadas por el equipo UDP (actualizacion 2026-10-20, suman 1.318).
 const DATA = [
-  { name: 'EMPRESAS AQUACHILE - AGROSUPER', value: 323, color: '#1a5039' },
+  { name: 'AQUACHILE (AGROSUPER)', value: 323, color: '#1a5039' },
   { name: 'MOWI CHILE', value: 152, color: '#295671' },
-  { name: 'CERMAQ CHILE - MITSUBISHI CORPORATION', value: 120, color: '#79acc2' },
+  { name: 'CERMAQ (MITSUBISHI)', value: 120, color: '#79acc2' },
   { name: 'MULTIEXPORT FOODS', value: 110, color: '#c06836' },
-  { name: 'AUSTRALIS MAR - JOYVIO', value: 96, color: '#97362c' },
-  { name: 'SALMONES CAMANCHACA', value: 73, color: '#523214' },
+  { name: 'AUSTRALIS (JOYVIO)', value: 96, color: '#97362c' },
+  { name: 'CAMANCHACA', value: 73, color: '#523214' },
   { name: 'SALMONES AUSTRAL', value: 72, color: '#195c37' },
-  { name: 'SALMONES ANTÁRTICA - NISSUI', value: 67, color: '#256687' },
+  { name: 'SALMONES ANTÁRTICA (NISSUI)', value: 67, color: '#256687' },
   { name: 'BLUMAR', value: 52, color: '#97bed3' },
-  { name: 'OTROS', value: 253, color: '#e2e8f0', textColor: '#64748b' },
+  { name: 'OTRAS', value: 253, color: '#e2e8f0', textColor: '#64748b' },
 ]
 
 const TOTAL = 1318
@@ -123,7 +124,7 @@ export default function GraficoConcesiones() {
         {/* Fuente */}
         <div className='mt-6 pt-4 border-t border-gray-100'>
           <p className='text-xs text-gray-400'>
-            <span className='font-semibold text-gray-500'>Fuente:</span> Datos abiertos Subsecretaría de Pesca y Acuicultura, y Superintendencia de Medioambiente vía Ley de Transparencia
+            <span className='font-semibold text-gray-500'>Fuente:</span> Subsecretaría de Pesca y Acuicultura (Subpesca).<br />*Datos descargados desde el visualizador de mapas de Subpesca en octubre de 2026.
           </p>
         </div>
 
