@@ -575,8 +575,9 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
   <div class="story-graf story-graf--tremen"><iframe data-src="https://crishernandezmaps.github.io/salmones-viz/?embed=concesiones" title="Concesiones salmoneras segun empresa" frameborder="0"></iframe></div>
   <script>
   /* Interruptor del grafico: data-flourish="on" (Flourish) u "off" (grafico propio).
-     Se quita de inmediato el que no se usa, y el elegido se carga recien cuando la seccion
-     entra en pantalla: asi la animacion de las barras ocurre a la vista del lector. */
+     Se quita de inmediato el que no se usa, y el elegido se carga recien cuando el borde
+     superior de la seccion llega a la MITAD de la pantalla: asi la animacion de las barras
+     ocurre a la vista del lector, tambien en telefono. */
   (function(){
     var caja = document.currentScript ? document.currentScript.parentNode : document.querySelector('.story-flourish');
     if (!caja) { return; }
@@ -601,7 +602,7 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
     if (!('IntersectionObserver' in window)) { cargar(); return; }
     var obs = new IntersectionObserver(function(entradas){
       entradas.forEach(function(e){ if (e.isIntersecting) { cargar(); obs.disconnect(); } });
-    }, { threshold: 0.2 });
+    }, { threshold: 0, rootMargin: '0px 0px -50% 0px' });
     obs.observe(caja);
   })();
   </script>
