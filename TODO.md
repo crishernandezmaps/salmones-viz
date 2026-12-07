@@ -1,8 +1,24 @@
 # TODO — Salmones Viz
 
-_Actualizado 2026-12-04._
+_Actualizado 2026-12-07._
 
 ## Estado
+
+- **Sesion 2026-12-05 al 07 - ajustes UDP, compatibilidad cip.udp.cl y entrega final:**
+  - **Especial** renombrado "Las aguas profundas de la industria del salmon": intro final de UDP (9 cajas,
+    tiempos de Valentina, caja 9 en las 4 ramas), cuerpo nuevo (timeline + grafico de concesiones),
+    sin huinchas de capitulos/citas/KPI, metodologia y creditos del 04-12, fichas con portadas completas,
+    scrollbar visible, cajas al 0.92 de opacidad. Post 70 pasa a slug `salmones-movil-v53` (v52 redirige).
+  - **cip.udp.cl** (tema Bootstrap 3, `html{font-size:10px}`): todo el CSS en px (rem achicaba 37%),
+    se oculta su cabecera/titulo, se borra el "php" que su tema imprime antes del DOCTYPE y se libera
+    `header h1{height:60px}` en la portada de los reportajes. Verificado con simulacion de su pagina real.
+  - **Grafico de concesiones**: interruptor `data-flourish="on|off"` (Flourish o el propio
+    `?embed=concesiones`, alineado en nombres y fuente) y carga al llegar a la mitad de la pantalla.
+  - Timeline: etiqueta 2025 del eje ya no se corta (`c95b86c`); fichas R1/R2 a sangre (`r-card-*-full`).
+  - **Entrega** (fuera del repo, `UDP/SALMONES/`): .txt anotados ([EDITABLE]/[NO TOCAR], SEO JSON-LD como
+    ultimo bloque) + GUIA-LLM .md por pieza + PDF de instalacion y edicion. ENVIADA a UDP el 07-12 (Drive).
+  - **Pendientes:** R3 (sin material), ajustes de movimiento de cajas (reunion 07-12), decision Flourish
+    on/off, detalles del Flourish de UDP (centros vs concesiones, errata ANTARICA, decimales).
 
 - **Sesion 2026-12-02 al 04 - R2, satelite de Google, entrega para cip.udp.cl y guion de cierre:**
   - **Reportaje 2 montado** (post 206, `/2026/12/02/reportaje-2-momia-offshores/`); assets `r2-*` en
