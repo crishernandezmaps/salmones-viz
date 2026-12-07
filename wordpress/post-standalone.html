@@ -302,6 +302,38 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 .scroll-zoom { opacity:0; transform:scale(0.9); transition:opacity 1s ease,transform 1.2s cubic-bezier(0.25,0.1,0.25,1); }
 .scroll-zoom.is-visible { opacity:1; transform:scale(1); }
 
+/* Cajas de la intro (1 a 9): texto en DOS PARTES (sv-parte--1 y --2). En computador se ven juntas,
+   como un solo parrafo; en telefono se muestran una despues de otra (ver media movil y dosM en el motor). */
+.story-wrap .sv-box .sv-box__in:has(.sv-parte) { text-align:center !important; }
+.story-wrap .sv-box p.sv-parte { display:inline !important; margin:0 !important; }
+.story-wrap .sv-box p.sv-parte--2::before { content:" "; }
+/* MOVIL (rama vertical, mismo criterio que el JS): cajas de la intro mas chicas y ubicadas
+   segun la escena (pedido UDP 07-12). Superficie (cajas 1 a 4): franja oscura ABAJO, sobre el agua,
+   para no tapar jaulas ni vehiculos. Desde que sube la jaula submarina (cajas 5 a 9): franja ARRIBA.
+   Todas en dos tiempos. Escritorio sin cambios. */
+@media (max-width:767px), (orientation:portrait) {
+  .story-wrap .sv-box p { font-size:15px !important; line-height:1.5 !important; }
+  .story-wrap .sv-box .sv-box__in { padding:14px 16px !important; }
+  #sv-box1, #sv-box2, #sv-box3, #sv-box4 { align-items:flex-end !important; padding-bottom:20vh !important; left:0 !important; right:0 !important; }
+  /* Parte de SUPERFICIE: franja MAS CLARA flotando sobre el agua, entre las jaulas y el borde inferior
+     (padding-bottom:20vh la sube), desvanecida arriba y abajo para que se funda con el mar. */
+  #sv-box1 .sv-box__in, #sv-box2 .sv-box__in, #sv-box3 .sv-box__in, #sv-box4 .sv-box__in {
+    background:linear-gradient(180deg, rgba(6,20,32,0) 0%, rgba(6,20,32,0.42) 28%, rgba(6,20,32,0.42) 72%, rgba(6,20,32,0) 100%) !important;
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important; box-shadow:none !important; border-radius:0 !important;
+    padding:30px 20px !important; }
+  #sv-box5, #sv-box6, #sv-box7, #sv-box8, #sv-box9 { align-items:flex-start !important; padding-top:0 !important; left:0 !important; right:0 !important; }
+  /* Parte SUBMARINA: en vez de caja gris, una FRANJA translucida (mas clara desde la v61) que parte
+     arriba, con el texto bajado 6vh, y se desvanece hacia abajo hasta la linea de los cerros. */
+  #sv-box5 .sv-box__in, #sv-box6 .sv-box__in, #sv-box7 .sv-box__in, #sv-box8 .sv-box__in, #sv-box9 .sv-box__in {
+    background:linear-gradient(180deg, rgba(6,20,32,0.58) 0%, rgba(6,20,32,0.48) 72%, rgba(6,20,32,0) 100%) !important;
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important; box-shadow:none !important; border-radius:0 !important;
+    padding:calc(env(safe-area-inset-top) + 14px + 6vh) 20px 40px !important; }
+  /* dos tiempos: se ve la parte 1 y luego la 2 (el motor pone data-parte en la caja) */
+  .story-wrap .sv-box p.sv-parte { display:block !important; }
+  .story-wrap .sv-box p.sv-parte--2::before { content:none; }
+  .story-wrap .sv-box[data-parte="2"] p.sv-parte--1, .story-wrap .sv-box:not([data-parte="2"]) p.sv-parte--2 { display:none !important; }
+  #sv-box1 p, #sv-box2 p, #sv-box3 p, #sv-box4 p, #sv-box5 p, #sv-box6 p, #sv-box7 p, #sv-box8 p, #sv-box9 p { color:#fff !important; font-weight:400 !important; text-shadow:0 1px 6px rgba(0,0,0,0.45); }
+}
 @media (max-width:600px) {
   .story-viz { height:100vh; height:100dvh; }
   .story-data__grid { grid-template-columns:repeat(2,1fr); }
@@ -319,8 +351,10 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 @keyframes luzFlicker { 0%,100%{filter:brightness(1)} 45%{filter:brightness(1.3)} 70%{filter:brightness(0.95)} }
 #m1-luz, #ds-luz { animation:luzFlicker 2.6s ease-in-out infinite; will-change:filter; }
 .sv-dark { position:absolute; inset:0; z-index:46; pointer-events:none; background:linear-gradient(180deg,rgba(2,11,18,0) 0%,rgba(2,11,18,0) 38%,rgba(2,11,18,0.5) 66%,rgba(2,11,18,0.97) 100%); opacity:0; will-change:opacity; }
-/* fundido a NEGRO uniforme al final del descenso (toda la escena: buzo + fondo) */
-.sv-black { position:absolute; inset:0; z-index:47; pointer-events:none; background:#000; opacity:0; will-change:opacity; }
+/* CIERRE de la intro: fundido al COLOR DE FONDO DE LA PAGINA (el del texto que sigue), no a negro
+   (pedido UDP 07-12: el cuadro negro duraba demasiado). El JS copia aqui el fondo real del body;
+   #fff es el respaldo. El id sigue siendo sv-black por compatibilidad. */
+.sv-black { position:absolute; inset:0; z-index:47; pointer-events:none; background:#fff; opacity:0; will-change:opacity; }
 /* MISMO criterio que el JS (isMobileIntro): ancho de movil O viewport en vertical.
    Si el JS elige la rama movil y este bloque no la muestra, la intro queda en blanco. */
 @media (max-width:767px), (orientation:portrait){
@@ -341,7 +375,8 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 .story-flourish { max-width:820px !important; margin:10px auto 60px !important; padding:0 20px !important; }
 .story-graf--tremen iframe { width:100% !important; height:720px !important; border:0 !important; display:block !important; }
 @media (max-width:767px) { .story-graf--tremen iframe { height:1000px !important; } }
-@media (max-width:767px) { .story-wrap .story-text { font-size:24px !important; } }
+/* MOVIL: texto del cuerpo a 16.5px (mismo tamano que Metodologia) con interlineado normal (1.5); pedido UDP 07-12 */
+@media (max-width:767px) { .story-wrap .story-text { font-size:16.5px !important; line-height:1.5 !important; } }
 </style>
 <div class="story-wrap">
 <!-- /wp:html -->
@@ -503,31 +538,49 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
          Los rotulos "Bloque N" son PROVISIONALES (vienen de la maqueta).
          ================================================================== -->
     <div class="sv-box" id="sv-box1"><div class="sv-box__in">
-      <p>Es el segundo producto más exportado después del cobre. Entre enero y julio de 2026, los envíos de salmón y productos derivados sumaron US$ 4 mil millones, un 5% más que el mismo periodo anterior.</p>
+      <p class="sv-parte sv-parte--1">Es el segundo producto más exportado después del cobre.</p>
+      <p class="sv-parte sv-parte--2">Entre enero y julio de 2026, los envíos de salmón y productos derivados sumaron US$ 4 mil millones, un 5% más que el mismo periodo anterior.</p>
+
     </div></div>
     <div class="sv-box" id="sv-box2"><div class="sv-box__in">
-      <p>Desde los años 80, la expansión de la industria ha sido explosiva. Primero en Los Lagos, después en Aysén y finalmente en la región de Magallanes, donde ya se han otorgado cerca de 130 concesiones. Actualmente, existen 1.318 concesiones repartidas en este extenso territorio. Un tercio de ellas, está ubicada en algún área ambientalmente protegida.</p>
+      <p class="sv-parte sv-parte--1">Desde los años 80, la expansión de la industria ha sido explosiva. Primero en Los Lagos, después en Aysén y finalmente en la región de Magallanes, donde ya se han otorgado cerca de 130 concesiones.</p>
+      <p class="sv-parte sv-parte--2">Actualmente, existen 1.318 concesiones repartidas en este extenso territorio. Un tercio de ellas, está ubicada en algún área ambientalmente protegida.</p>
+
     </div></div>
     <div class="sv-box" id="sv-box3"><div class="sv-box__in">
-      <p>A la par de ese dinámico crecimiento, las cifras económicas son sorprendentes. Números de la industria indican que toda la cadena productiva del salmón representa —entre aportes directos e indirectos— un 2,6% del PIB, generando más de 330 mil empleos.</p>
+      <p class="sv-parte sv-parte--1">A la par de ese dinámico crecimiento, las cifras económicas son sorprendentes.</p>
+      <p class="sv-parte sv-parte--2">Números de la industria indican que toda la cadena productiva del salmón representa —entre aportes directos e indirectos— un 2,6% del PIB, generando más de 330 mil empleos.</p>
+
     </div></div>
     <div class="sv-box" id="sv-box4"><div class="sv-box__in">
-      <p>La historia del desarrollo salmonero en Chile tiene también una cara menos brillante. Un documentado historial de denuncias y sanciones por contaminación, sobreproducción y escapes de peces involucra a varios centros de producción.</p>
+      <p class="sv-parte sv-parte--1">La historia del desarrollo salmonero en Chile tiene también una cara menos brillante.</p>
+      <p class="sv-parte sv-parte--2">Un documentado historial de denuncias y sanciones por contaminación, sobreproducción y escapes de peces involucra a varios centros de producción.</p>
+
     </div></div>
     <div class="sv-box" id="sv-box5"><div class="sv-box__in">
-      <p>Pese a su exitoso desarrollo, sus representantes hablan de estancamiento y apuntan al sistema que las regula. Críticas que han tenido eco en figuras como la del expresidente Eduardo Frei, quien se ha sumado con dureza a esos cuestionamientos. En el actual gobierno de José Antonio Kast, sin embargo, el salmón parece nadar a favor de la corriente.</p>
+      <p class="sv-parte sv-parte--1">Pese a su exitoso desarrollo, sus representantes hablan de estancamiento y apuntan al sistema que las regula.</p>
+      <p class="sv-parte sv-parte--2">Críticas que han tenido eco en figuras como la del expresidente Eduardo Frei, quien se ha sumado con dureza a esos cuestionamientos. En el actual gobierno de José Antonio Kast, sin embargo, el salmón parece nadar a favor de la corriente.</p>
+
     </div></div>
     <div class="sv-box" id="sv-box6"><div class="sv-box__in">
-      <p>La industria ha forjado un eficaz brazo de influencia para empujar sus intereses. Identificamos cerca de 2.000 reuniones de lobby que gremios o empresas han sostenido desde 2015 en reparticiones públicas, buscando destrabar materias regulatorias, entre otros asuntos.</p>
+      <p class="sv-parte sv-parte--1">La industria ha forjado un eficaz brazo de influencia para empujar sus intereses.</p>
+      <p class="sv-parte sv-parte--2">Identificamos cerca de 2.000 reuniones de lobby que gremios o empresas han sostenido desde 2015 en reparticiones públicas, buscando destrabar materias regulatorias, entre otros asuntos.</p>
+
     </div></div>
     <div class="sv-box" id="sv-box7"><div class="sv-box__in">
-      <p>Una de esas materias —quizá la más urgente— son las relocalizaciones de centros de cultivo. Existen más de 300 esperando autorización para moverse de posición en busca de mejores condiciones de producción o salir de parques nacionales. Detectamos que al menos 60 de ellos arrastran sanciones o presentan condiciones reiteradas de falta de oxígeno en el agua donde producen.</p>
+      <p class="sv-parte sv-parte--1">Una de esas materias —quizá la más urgente— son las relocalizaciones de centros de cultivo. Existen más de 300 esperando autorización para moverse de posición en busca de mejores condiciones de producción o salir de parques nacionales.</p>
+      <p class="sv-parte sv-parte--2">Detectamos que al menos 60 de ellos arrastran sanciones o presentan condiciones reiteradas de falta de oxígeno en el agua donde producen.</p>
+
     </div></div>
     <div class="sv-box" id="sv-box8"><div class="sv-box__in">
-      <p>Para defender su posición en ciertas disputas, algunas salmoneras se han valido de informes de exfuncionarios que antes regulaban o fiscalizaban a la industria. Uno de ellos es el superintendente de Medio Ambiente, quien asumió en agosto pasado. Hasta 2023 fue jefe de litigios de la institución. En el intervalo elaboró informes para Australis y otras salmoneras, frente a las que ahora deberá inhabilitarse.</p>
+      <p class="sv-parte sv-parte--1">Para defender su posición en ciertas disputas, algunas salmoneras se han valido de informes de exfuncionarios que antes regulaban o fiscalizaban a la industria. Uno de ellos es el superintendente de Medio Ambiente, quien asumió en agosto pasado.</p>
+      <p class="sv-parte sv-parte--2">Hasta 2023 fue jefe de litigios de la institución. En el intervalo elaboró informes para Australis y otras salmoneras, frente a las que ahora deberá inhabilitarse.</p>
+
     </div></div>
     <div class="sv-box" id="sv-box9"><div class="sv-box__in">
-      <p>La expansión salmonera hacia el sur ha dejado huella. Pusimos foco en las concesiones más australes de la Tierra. Con una trama financiera que atraviesa jurisdicciones offshore, un historial de malas prácticas y deterioro ambiental, estos centros operan en un territorio prístino y a metros de una momia kawésqar descubierta en 2006.</p>
+      <p class="sv-parte sv-parte--1">La expansión salmonera hacia el sur ha dejado huella. Pusimos foco en las concesiones más australes de la Tierra.</p>
+      <p class="sv-parte sv-parte--2">Con una trama financiera que atraviesa jurisdicciones offshore, un historial de malas prácticas y deterioro ambiental, estos centros operan en un territorio prístino y a metros de una momia kawésqar descubierta en 2006.</p>
+
     </div></div>
     <div class="sv-cue" id="sv-cue">Desliza<span>&#8595;</span></div>
   </div>
@@ -811,6 +864,13 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
 
   /* ── INTRO OFICIAL — motor de scroll parallax ── */
   var intro = document.getElementById('sv-intro');
+  /* el cierre de la intro toma el color de fondo real de la pagina (ver .sv-black en el CSS) */
+  (function(){
+    var cierre = document.getElementById('sv-black');
+    if (!cierre) { return; }
+    var fondo = getComputedStyle(document.body).backgroundColor;
+    if (fondo) { if (fondo !== 'transparent') { if (fondo.indexOf('rgba(0, 0, 0, 0)') === -1) { cierre.style.background = fondo; } } }
+  })();
   if (intro) {
     var stage = intro.querySelector('.sv-stage');
     var clamp = function(v,a,b){ return Math.max(a, Math.min(b, v)); };
@@ -968,16 +1028,27 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       if(cue) cue.style.opacity = 1-seg(p,0.05,0.12);
       if(scrim) scrim.style.opacity = 1-seg(p,0.14,0.24);
       var beatM=function(n,a,b,c,d){ if(n) n.style.opacity = Math.min(seg(p,a,b), 1-seg(p,c,d)); };
+      /* dosM: cajas en DOS TIEMPOS (solo telefono). En el tramo [a,d] de la caja se ve la
+         parte 1, se apaga a mitad del tramo, cambia a la parte 2 estando invisible y la parte 2 se
+         apaga al final. f = duracion de cada fundido. Usa a y d; b y c quedan por compatibilidad. */
+      var dosM=function(n,a,b,c,d){
+        if(!n) return;
+        var f=0.008, m=(a+d)/2;
+        var o1=Math.min(seg(p,a,a+f), 1-seg(p,m-f,m));
+        var o2=Math.min(seg(p,m,m+f), 1-seg(p,d-f,d));
+        n.style.opacity = Math.max(o1,o2);
+        n.setAttribute('data-parte', p<m ? '1' : '2');
+      };
       /* 8 cajas tambien en la rama vieja (?introm=old): si no, quedan invisibles. */
-      beatM(box1,0.120,0.142,0.180,0.202);
-      beatM(box2,0.211,0.233,0.271,0.293);
-      beatM(box3,0.302,0.324,0.362,0.384);
-      beatM(box4,0.393,0.415,0.453,0.475);
-      beatM(box5,0.484,0.506,0.544,0.566);
-      beatM(box6,0.575,0.597,0.635,0.657);
-      beatM(box7,0.666,0.688,0.726,0.748);
-      beatM(box8,0.757,0.779,0.817,0.839);
-      beatM(box9,0.848,0.870,0.908,0.930);
+      dosM(box1,0.120,0.142,0.180,0.202);
+      dosM(box2,0.211,0.233,0.271,0.293);
+      dosM(box3,0.302,0.324,0.362,0.384);
+      dosM(box4,0.393,0.415,0.453,0.475);
+      dosM(box5,0.484,0.506,0.544,0.566);
+      dosM(box6,0.575,0.597,0.635,0.657);
+      dosM(box7,0.666,0.688,0.726,0.748);
+      dosM(box8,0.757,0.779,0.817,0.839);
+      dosM(box9,0.848,0.870,0.908,0.930);
     }
 
     /* ── INTRO MOVIL v35 — CAMARA FIJA + COLA CON LOS FRAMES DE LA MAQUETA (jul-2026) ──
@@ -1104,28 +1175,40 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       var luzA = Math.min(seg(p,0.862,0.882), 1-seg(p,0.930,0.938));
       var luzB = seg(p,0.953,0.961);
       if(mLuz) mLuz.style.opacity = Math.max(luzA, luzB);
-      if(mFlash){ var fl=ease(seg(p,0.976,0.988)); mFlash.style.opacity = Math.min(fl, 1-seg(p,0.992,0.999)); mFlash.style.transform='scale('+lerp(0.25,1.6,fl)+')'; }
+      if(mFlash){ var fl=ease(seg(p,0.966,0.976)); mFlash.style.opacity = Math.min(fl, 1-seg(p,0.977,0.983)); mFlash.style.transform='scale('+lerp(0.25,1.6,fl)+')'; }
       /* relleno de franjas: superficie -> profundo */
       if(bgDeep) bgDeep.style.opacity = seg(p,0.5867,0.7289);
       if(bgSurface) bgSurface.style.opacity = 1-seg(p,0.5867,0.7289);
-      /* profundidad + cierre a negro (los frames ya son oscuros: el velo entra tarde y suave) */
+      /* profundidad + cierre al color de la pagina: el destello de la linterna se abre en
+         ese color, sin pasar por un cuadro negro */
       if(dark) dark.style.opacity = seg(p,0.968,0.996);
-      var blackM=g('sv-black'); if(blackM) blackM.style.opacity = seg(p,0.985,1.0);
+      var blackM=g('sv-black'); if(blackM) blackM.style.opacity = seg(p,0.973,0.981);
       /* TEXTOS */
       if(hero){ hero.style.opacity = 1-seg(p,0.0178,0.08); hero.style.transform='translateY('+lerp(0,-40,seg(p,0.0178,0.08))+'px)'; }
       if(cue) cue.style.opacity = 1-seg(p,0.0444,0.1067);
       if(scrim) scrim.style.opacity = 1-seg(p,0.1244,0.2133);
       var beatM=function(n,a,b,c,d){ if(n) n.style.opacity = Math.min(seg(p,a,b), 1-seg(p,c,d)); };
+      /* dosM: cajas en DOS TIEMPOS (solo telefono). En el tramo [a,d] de la caja se ve la
+         parte 1, se apaga a mitad del tramo, cambia a la parte 2 estando invisible y la parte 2 se
+         apaga al final. f = duracion de cada fundido. Usa a y d; b y c quedan por compatibilidad. */
+      var dosM=function(n,a,b,c,d){
+        if(!n) return;
+        var f=0.008, m=(a+d)/2;
+        var o1=Math.min(seg(p,a,a+f), 1-seg(p,m-f,m));
+        var o2=Math.min(seg(p,m,m+f), 1-seg(p,d-f,d));
+        n.style.opacity = Math.max(o1,o2);
+        n.setAttribute('data-parte', p<m ? '1' : '2');
+      };
       /* 9 CAJAS - movil. La ultima sale antes de 0.938 para no tapar la linterna. */
-      beatM(box1,0.095,0.117,0.155,0.177);
-      beatM(box2,0.189,0.211,0.249,0.271);
-      beatM(box3,0.283,0.305,0.343,0.365);
-      beatM(box4,0.377,0.399,0.437,0.459);
-      beatM(box5,0.471,0.493,0.531,0.553);
-      beatM(box6,0.565,0.587,0.625,0.647);
-      beatM(box7,0.659,0.681,0.719,0.741);
-      beatM(box8,0.753,0.775,0.813,0.835);
-      beatM(box9,0.847,0.869,0.908,0.930);
+      dosM(box1,0.095,0.117,0.155,0.177);
+      dosM(box2,0.189,0.211,0.249,0.271);
+      dosM(box3,0.283,0.305,0.343,0.365);
+      dosM(box4,0.377,0.399,0.437,0.459);
+      dosM(box5,0.471,0.493,0.531,0.553);
+      dosM(box6,0.565,0.587,0.625,0.647);
+      dosM(box7,0.659,0.681,0.719,0.741);
+      dosM(box8,0.753,0.775,0.813,0.835);
+      dosM(box9,0.847,0.869,0.908,0.930);
     }
 
     /* Glow de ESCRITORIO: una posicion por frame, sin viajar entre ellas (mismo criterio que
@@ -1243,13 +1326,13 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       // DESTELLO FINAL: el haz de la linterna se vuelve hacia el espectador y crece
       // hasta llenar la pantalla; persiste sobre el negro y se apaga al cierre
       var dFlash=g('ds-flash');
-      if(dFlash){ var fl=ease(seg(p,0.965,0.985)); dFlash.style.opacity = Math.min(fl, 1-seg(p,0.988,0.998)); dFlash.style.transform='scale('+lerp(0.25,1.6,fl)+')'; }
+      if(dFlash){ var fl=ease(seg(p,0.965,0.976)); dFlash.style.opacity = Math.min(fl, 1-seg(p,0.977,0.983)); dFlash.style.transform='scale('+lerp(0.25,1.6,fl)+')'; }
       /* el cielo lo pone sv-sky-d; oscurecimiento por profundidad + fundido a NEGRO al final */
       if(bgSurface) bgSurface.style.opacity = 0;
       if(bgDeep) bgDeep.style.opacity = 0;
       if(dark) dark.style.opacity = seg(p,0.78,0.99);
-      // el buzo se ve varios scrolls (13-15) y RECIEN despues la escena se va a negro
-      var blackO=g('sv-black'); if(blackO) blackO.style.opacity = seg(p,0.975,1.0);
+      // el buzo se ve varios scrolls (13-15) y despues el destello se abre al color de la pagina
+      var blackO=g('sv-black'); if(blackO) blackO.style.opacity = seg(p,0.972,0.981);
       /* ── TEXTOS ── */
       if(hero){ hero.style.opacity = 1-seg(p,0.018,0.071); hero.style.transform='translateY('+lerp(0,-30,seg(p,0.018,0.071))+'px)'; }
       if(cue) cue.style.opacity = 1-seg(p,0.026,0.079);
@@ -1288,7 +1371,30 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
     // Altura por JS en px = viewport real (vh/svh/dvh no son fiables en moviles:
     // dejaban una franja blanca abajo). stage = innerHeight; intro = innerHeight * SCREENS.
     function screensDe(mov, junio){ return mov ? (useMovNew ? 18 : 13) : (junio ? 17 : 6); }
-    var SCREENS = screensDe(isMobileIntro, useJunio);  // movil v41: 18 (las 2 pantallas extra van a la espera con el buzo); escritorio parallax: 17
+    /* PFIN: punto de la animacion donde TERMINA la intro (pedido UDP 07-12: cierre mas corto).
+       Las ramas nuevas llegan al color de la pagina en ~0.981, asi que el resto de la cola se corta:
+       la intro mide menos, pero p se sigue calculando sobre el largo completo (tramoTotal), de modo
+       que todos los tiempos de arriba siguen valiendo. Ramas antiguas: sin recorte (1). */
+    function pfinDe(mov, junio){ return mov ? (useMovNew ? 0.982 : 1) : (junio ? 0.982 : 1); }
+    function tramoTotal(){ return (stage ? stage.offsetHeight : window.innerHeight) * (SCREENS - 1); }
+    var SCREENS = screensDe(isMobileIntro, useJunio);
+    var PFIN = pfinDe(isMobileIntro, useJunio);
+    /* TEXTO EN EL DESTELLO (pedido UDP 07-12): el primer bloque de texto despues de la intro se
+       sube SUBE_TEXTO pantallas para quedar SOBRE el final de la animacion (fondo transparente,
+       z-index sobre la escena) y aparece con un fundido justo cuando la luz deja la pantalla en
+       blanco (p 0.977-0.982). Asi no queda un tramo en blanco esperando el texto. Solo ramas nuevas. */
+    var SUBE_TEXTO = 0.55;
+    var siguiente = intro.nextElementSibling;
+    function textoEnDestello(pp){
+      if (!siguiente) { return; }
+      if (PFIN >= 1) { siguiente.style.removeProperty('opacity'); siguiente.style.removeProperty('margin-top'); return; }
+      var hh = stage ? stage.offsetHeight : window.innerHeight;
+      siguiente.style.setProperty('margin-top', (-Math.round(hh * SUBE_TEXTO)) + 'px', 'important');
+      siguiente.style.setProperty('position', 'relative', 'important');
+      siguiente.style.setProperty('z-index', '60', 'important');
+      siguiente.style.setProperty('transform', 'none', 'important');
+      siguiente.style.setProperty('opacity', String(clamp((pp - 0.977) / 0.005, 0, 1)), 'important');
+    }  // movil v41: 18 (las 2 pantallas extra van a la espera con el buzo); escritorio parallax: 17
     // Alto del escenario = el viewport visible mas GRANDE visto (solo crece, nunca encoge).
     // En movil la barra de URL colapsa al scrollear y el viewport CRECE; si el escenario
     // solo crece, nunca queda corto (sin franja blanca abajo) ni oscila (sin tiriton).
@@ -1299,7 +1405,7 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       if (h <= maxH) return;                 // ya cubierto -> no-op (sin reflow por frame)
       maxH = h;
       if (stage) stage.style.height = maxH + 'px';
-      intro.style.height = Math.round(maxH * SCREENS) + 'px';
+      intro.style.height = Math.round(maxH * SCREENS - (1 - PFIN) * maxH * (SCREENS - 1)) + 'px';
       if (glowIdx >= 0) { paintGlow(glowIdx); }   // la geometria de cover cambio
       if (glowIdxD >= 0) { paintGlowD(glowIdxD); }
     }
@@ -1310,8 +1416,10 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       requestAnimationFrame(function(){
         sizeIntro();                         // crece el escenario apenas la barra colapsa
         var r=intro.getBoundingClientRect();
-        var total=intro.offsetHeight - (stage ? stage.offsetHeight : window.innerHeight);
-        activeRender(clamp((-r.top)/total, 0, 1));
+        var total=tramoTotal();
+        var pp = clamp((-r.top)/total, 0, 1);
+        activeRender(pp);
+        textoEnDestello(pp);
         ticking=false;
       });
     }
@@ -1334,13 +1442,14 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       mostrarEscritorio(!isMobileIntro ? useJunio : false);
       activeRender = isMobileIntro ? (useMovNew ? renderMobile : renderMobileOld) : (useJunio ? renderDesktopParallax : render);
       SCREENS = screensDe(isMobileIntro, useJunio);
+      PFIN = pfinDe(isMobileIntro, useJunio);
       glowIdx = -1;                            // el glow se repinta con la geometria nueva
       maxH = 0;                                // la altura de la intro cambia con SCREENS
       return true;
     }
     function progresoActual(){
       var r=intro.getBoundingClientRect();
-      var t=intro.offsetHeight - (stage ? stage.offsetHeight : window.innerHeight);
+      var t=tramoTotal();
       if (t <= 0) { return 0; }
       return clamp((-r.top)/t, 0, 1);
     }
@@ -1354,7 +1463,7 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
       if (cambio) {
         // la intro cambio de alto (SCREENS distinto): reubicar el scroll en el MISMO punto de
         // la narracion, para que rotar el telefono no salte a otra parte de la secuencia
-        var t1 = intro.offsetHeight - (stage ? stage.offsetHeight : window.innerHeight);
+        var t1 = tramoTotal();
         window.scrollTo(0, Math.round(intro.offsetTop + p0*t1));
       }
       onScroll();
@@ -1364,6 +1473,7 @@ body:has(.story-wrap) > header, body:has(.story-wrap) > #mySidenav,
     window.addEventListener('resize', onResize);
     window.addEventListener('orientationchange', onResize);
     activeRender(0);
+    textoEnDestello(0);
   }
 })();
 </script>
