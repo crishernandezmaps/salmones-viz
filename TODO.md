@@ -1,8 +1,22 @@
 # TODO — Salmones Viz
 
-_Actualizado 2026-12-07._
+_Actualizado 2026-12-08._
 
 ## Estado
+
+- **Sesion 2026-12-07/08 - cajas de la intro (devolucion UDP) y detalles de cierre (post 70 v56 -> v83):**
+  - **Movil:** cajas a 15px, angostas y centradas; superficie (1-4) abajo y submarinas (5-9) arriba, texto en
+    dos tiempos (motor `dosM`). Caja 8: la frase del superintendente pasa a la 2a parte (clienta).
+  - **Escritorio:** superficie al centro entre camion y barco, submarinas a la derecha centradas; texto
+    completo de una vez, sin jerarquia (motor `dosA`).
+  - **Fondo "cardumen"** detras de las cajas (salmones diminutos en SVG en linea + degradado radial).
+  - **Cierre de la intro** al color de la pagina (no negro), mas corto (`PFIN`), primer texto aparece sobre el destello.
+  - Cuerpo movil 16.5px/1.5; lista de reportajes eliminada; invitacion como titulo del bloque de fichas;
+    borde de **papel rasgado**; estilo **destacador salmon** para `<mark>` (frases de EJEMPLO provisionales).
+  - Mismos cambios de cierre en R1/R2 (fuera del repo, `prototipos/comun/rp_base.py` y `vergara.py`).
+  - Commit `143ac0d` (v65) sin push; v66-v83 en el working tree de la box sin commit (respaldos `.bak-antes-*`).
+  - **Pendientes:** commit/push (cuando cris lo pida), destacados definitivos de UDP, regenerar `UDP/SALMONES/`
+    (+ guias: la lista [EDITABLE 6] ya no existe) y subir a Drive; R3; Flourish on/off.
 
 - **Sesion 2026-12-05 al 07 - ajustes UDP, compatibilidad cip.udp.cl y entrega final:**
   - **Especial** renombrado "Las aguas profundas de la industria del salmon": intro final de UDP (9 cajas,
