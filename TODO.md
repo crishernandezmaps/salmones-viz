@@ -15,8 +15,9 @@ _Actualizado 2026-12-08._
     borde de **papel rasgado**; estilo **destacador salmon** para `<mark>` (frases de EJEMPLO provisionales).
   - Mismos cambios de cierre en R1/R2 (fuera del repo, `prototipos/comun/rp_base.py` y `vergara.py`).
   - Commit `143ac0d` (v65) sin push; v66-v83 en el working tree de la box sin commit (respaldos `.bak-antes-*`).
-  - **Pendientes:** commit/push (cuando cris lo pida), destacados definitivos de UDP, regenerar `UDP/SALMONES/`
-    (+ guias: la lista [EDITABLE 6] ya no existe) y subir a Drive; R3; Flourish on/off.
+  - **08-12:** destacados DEFINITIVOS de UDP en la portada (4 frases; v84), reportajes sin destacados.
+    Segunda entrega armada en `UDP/SALMONES/entrega002/` (.txt con SEO + GUIA-LLM .md + PDF, documentacion al dia).
+  - **Pendientes:** subir entrega002 a Drive (cris) y avisar a UDP (con OK); commit/push de v66-v84 (cuando cris lo pida); R3; Flourish on/off.
 
 - **Sesion 2026-12-05 al 07 - ajustes UDP, compatibilidad cip.udp.cl y entrega final:**
   - **Especial** renombrado "Las aguas profundas de la industria del salmon": intro final de UDP (9 cajas,
