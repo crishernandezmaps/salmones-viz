@@ -1,8 +1,29 @@
 # TODO — Salmones Viz
 
-_Actualizado 2026-12-08._
+_Actualizado 2026-12-11._
 
 ## Estado
+
+- **Sesion 2026-12-10/11 - devolucion final de UDP (correos "Ultimos ajustes intro/scroll" y "Ajustes 11/12"), post 70 v84 -> v87:**
+  - Las 3 piezas YA estan publicadas por UDP en cip.udp.cl (2a entrega): `/aguas-profundas-salmon/`,
+    `/relocalizaciones-historial-ambiental/`, `/momia-y-offshores/`. Estos cambios les llegan con la entrega003.
+  - **Intro:** sin "CIP.UDP" bajo el titulo; caja 4 reescrita (parte 1 "La historia de la pujante...", parte 2
+    "Su innegable desempeno..."); destacados `<mark>` ESTATICOS; Metodologia y creditos en Roboto.
+  - **Bug corte jaula (escritorio, p 0.70-0.815):** `d1-cola11b` casi transparente en su 40% superior -> arranca
+    en 40% (antes 60%) + mascara degradada 16% en el borde inferior de las jaulas solo mientras baja la camara.
+  - **Vacio tras la linterna:** `SUBE_TEXTO` 0.55 -> 0.88 (primer intertitulo a ~20% del alto, movil y escritorio).
+  - **Cierre:** titulo "Lee los reportajes de esta investigación"; fichas con titulos definitivos y links a
+    cip.udp.cl (Lobby provisorio `https://cip.udp.cl/?p=633`); LOGO OFICIAL CIP vectorizado del JPG del tema
+    de cip.udp.cl (rojo #db232a), en linea, version negativo sobre azul.
+  - **Links en pestana nueva:** `target=_blank` estatico + script que lo aplica a todo link dentro de
+    `.story-wrap`/`.rp-wrap` (cubre los que UDP agregue despues en su WordPress).
+  - **Todo Roboto** (cuerpo, bajadas, creditos, metodologia); titulos se mantienen en Roboto Condensed (decision cris).
+  - **R1/R2 (fuera del repo, `prototipos/`):** cuerpo Roboto 300 20px; "(ver reportaje)" sin cursiva; destacados
+    de Alberto (R1 19, R2 29) desde `fuente/destacados.json` con `rp.destacar()` (ubica por contexto, quita negritas).
+  - **Mapa fusion cayendo a Esri:** NO es la cuota (uso real 1-12 cargas/dia vs tope 333); probable bloqueo o
+    lentitud del lado del navegador/red de la usuaria -> preguntar navegador y red; opcion: mas plazo + reintento.
+  - **Pendientes (tras aprobacion de UDP):** entrega003 (actualizar textos de pendientes en `anotar.py`), pedir
+    URL publicas definitivas (Lobby), R3 (Valentina: a mas tardar martes 15-12, con su docx de destacados).
 
 - **Sesion 2026-12-07/08 - cajas de la intro (devolucion UDP) y detalles de cierre (post 70 v56 -> v83):**
   - **Movil:** cajas a 15px, angostas y centradas; superficie (1-4) abajo y submarinas (5-9) arriba, texto en
