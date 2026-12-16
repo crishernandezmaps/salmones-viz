@@ -4,6 +4,21 @@ _Actualizado 2026-12-15._
 
 ## Estado
 
+- **Sesion 2026-12-16 - Reportaje 3 (Lobby) montado + erratas del mapa conflicto + Entrega_Final:**
+  - Llego el material del R3 (Word final + 3 ilustraciones + PDF Res. Ex. 2731 SMA). Montado fuera del repo
+    (`UDP/prototipos/reportaje-3/`, mismo rp_base que R1/R2): firma doble + linea de ayudantes, 18 destacados
+    (amarillos del Word), mapa vertical flotando a la izquierda del texto en escritorio (`rp-figura--izq`), y el
+    "(ver aqui)" celeste como enlace normal al PDF. **Post 303** en prueba `/2026/12/16/reportaje-3-lobby/`.
+  - En este repo: `public/scroll-assets/r3-*.webp` (5) + `public/documentos/Res-Ex-2731-...pdf` (commit `5bef57f`).
+  - **Erratas en `public/data/sobreproduccion.json`** (aviso de Valentina: Humos 1 "82% de exo" -> "exceso"); revisadas
+    las 36 fichas, 7 corregidas (sobreproduccion x3, contingencia, "presencia de residuos", "33%.", dobles espacios),
+    commit `1f7de20`. El JSON no tiene generador: se edita a mano. El embed lo lee de Pages (hard refresh).
+  - Entrega: `UDP/SALMONES/Entrega_Final/` (+ .zip) con las 4 piezas (txt post/pagina con SEO y URL oficiales,
+    GUIA-LLM 2026-12-16 con regla "todo enlace en pestana nueva", PDF, REPO/ al dia). Pendiente de que cris la envie.
+  - Nota: la Entrega_Pre_final del 15-12 SI se envio por WhatsApp; Flourish queda ON por defecto (decidido 15-12).
+  - **Pendientes:** envio de Entrega_Final (cris); `/lobby_salmonero/` responde cuando UDP la publique; mas erratas
+    de fichas si Valentina las manda; `wordpress/post-standalone.html` (v89) sigue sin commit (solo si cris lo pide).
+
 - **Sesion 2026-12-15 - URLs definitivas de cip.udp.cl + caja 4 en escritorio + Entrega_Pre_final (post 70 v87 -> v89):**
   - **Aprobacion de UDP (WhatsApp Valentina 15-12):** "todo bien con lo del viernes, salvo un detalle" (abajo). Mando las
     URL oficiales: intro `/aguas-profundas-salmon/`, R1 `/relocalizaciones-historial-ambiental/`, R2 `/momia-y-offshores/`,
@@ -21,9 +36,9 @@ _Actualizado 2026-12-15._
   - **Slug post 70:** v87 -> v88 (URL Lobby) -> **v89** (caja 4). Respaldos en la box: `.bak-antes-url-lobby`,
     `.bak-antes-caja4-escritorio`.
   - **Entrega:** `UDP/SALMONES/Entrega_Pre_final/` (+ .zip): .txt post/pagina, GUIA-LLM (version 2026-12-15), PDF con URL
-    definitivas, carpeta REPO/ dentro; R3 = PENDIENTE.txt. SIN enviar ni subir a Drive (lo decide cris).
+    definitivas, carpeta REPO/ dentro; R3 = PENDIENTE.txt. ENVIADA a UDP por WhatsApp el 15-12.
   - **Pendientes:** material del R3 (montar con el mismo flujo: rp_base + destacados.json, carpeta 04); que
-    `/lobby_salmonero/` responda 200 antes de mandar la pre-entrega; correo de pre-entrega (BCC cris); decision Flourish on/off.
+    `/lobby_salmonero/` responda 200; decision Flourish: ON por defecto (cerrada 15-12). (R3 llego el 16-12: ver sesion de arriba.)
 
 - **Sesion 2026-12-10/11 - devolucion final de UDP (correos "Ultimos ajustes intro/scroll" y "Ajustes 11/12"), post 70 v84 -> v87:**
   - Las 3 piezas YA estan publicadas por UDP en cip.udp.cl (2a entrega): `/aguas-profundas-salmon/`,
