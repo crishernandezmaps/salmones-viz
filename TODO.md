@@ -1,8 +1,29 @@
 # TODO — Salmones Viz
 
-_Actualizado 2026-12-11._
+_Actualizado 2026-12-15._
 
 ## Estado
+
+- **Sesion 2026-12-15 - URLs definitivas de cip.udp.cl + caja 4 en escritorio + Entrega_Pre_final (post 70 v87 -> v89):**
+  - **Aprobacion de UDP (WhatsApp Valentina 15-12):** "todo bien con lo del viernes, salvo un detalle" (abajo). Mando las
+    URL oficiales: intro `/aguas-profundas-salmon/`, R1 `/relocalizaciones-historial-ambiental/`, R2 `/momia-y-offshores/`,
+    **R3 Lobby `https://cip.udp.cl/lobby_salmonero/`** (al 15-12 responde 404: la pagina sigue en borrador en cip.udp.cl;
+    el material del R3 NO ha llegado, solo su URL).
+  - **Lobby definitivo en las 3 piezas:** ficha del post 70 (`wordpress/post-standalone.html`) y `vergara.URL_R3` (prototipos,
+    fuera del repo) -> `lobby_salmonero`; R1/R2 regenerados (solo cambian los 6 enlaces); posts 70/186/206 redesplegados.
+    Notas "Lobby provisorio" / "salmoneswp" quitadas de anotar.py, guias_llm.py, armar_entrega.py y del guion (secc. 9 y 10
+    ahora con la tabla de URL definitivas).
+  - **Caja 4 de la intro en DOS TIEMPOS tambien en escritorio** (el "detalle": en movil ya iba en dos cajas, en escritorio
+    salia como un bloque): motor `dosD(box4,...)` (existia sin uso) en vez de `dosA` + CSS en la media
+    `(min-width:768px) and (orientation:landscape)` solo para `#sv-box4` (partes en bloque, se oculta la que no toca segun
+    `data-parte`). Las otras 8 cajas siguen completas (`dosA`); si UDP las quiere todas asi: dosA->dosD por caja + extender
+    el CSS a esos ids. QA headless 1440x900 OK (parte 1 -> parte 2; caja 3 de control intacta).
+  - **Slug post 70:** v87 -> v88 (URL Lobby) -> **v89** (caja 4). Respaldos en la box: `.bak-antes-url-lobby`,
+    `.bak-antes-caja4-escritorio`.
+  - **Entrega:** `UDP/SALMONES/Entrega_Pre_final/` (+ .zip): .txt post/pagina, GUIA-LLM (version 2026-12-15), PDF con URL
+    definitivas, carpeta REPO/ dentro; R3 = PENDIENTE.txt. SIN enviar ni subir a Drive (lo decide cris).
+  - **Pendientes:** material del R3 (montar con el mismo flujo: rp_base + destacados.json, carpeta 04); que
+    `/lobby_salmonero/` responda 200 antes de mandar la pre-entrega; correo de pre-entrega (BCC cris); decision Flourish on/off.
 
 - **Sesion 2026-12-10/11 - devolucion final de UDP (correos "Ultimos ajustes intro/scroll" y "Ajustes 11/12"), post 70 v84 -> v87:**
   - Las 3 piezas YA estan publicadas por UDP en cip.udp.cl (2a entrega): `/aguas-profundas-salmon/`,
